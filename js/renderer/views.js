@@ -53,10 +53,26 @@
   let pendingSkipSidebar = true;
 
     // SLEEVE_DUPLICATE_DETECTION_INTEGRATED
-  const ignoredDuplicateKeys = new Set();
+  const IGNORED_DUPLICATE_KEYS_STORAGE = 'sleeveIgnoredDuplicateKeys.v1';
+  const DUPLICATE_BANNER_DISMISSED_STORAGE = 'sleeveDuplicateBannerDismissed.v1';
+  const ignoredDuplicateKeys = (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(IGNORED_DUPLICATE_KEYS_STORAGE) || '[]');
+      return new Set(Array.isArray(saved) ? saved.filter(key => typeof key === 'string') : []);
+    } catch (_) { return new Set(); }
+  })();
   let duplicateGroupsCache = [];
   let duplicateScanQueued = false;
-  let duplicateBannerDismissed = false;
+  let duplicateBannerDismissed = (() => {
+    try { return localStorage.getItem(DUPLICATE_BANNER_DISMISSED_STORAGE) === 'true'; }
+    catch (_) { return false; }
+  })();
+  function saveDuplicateReviewPreferences(){
+    try {
+      localStorage.setItem(IGNORED_DUPLICATE_KEYS_STORAGE, JSON.stringify([...ignoredDuplicateKeys]));
+      localStorage.setItem(DUPLICATE_BANNER_DISMISSED_STORAGE, String(duplicateBannerDismissed));
+    } catch (_) {}
+  }
   function refreshDuplicateDetection(){
     if (!window.SleeveDuplicateDetection) return;
     duplicateGroupsCache = window.SleeveDuplicateDetection.findDuplicateGroups(playlist, ignoredDuplicateKeys);
@@ -339,7 +355,12 @@ async function deleteAllDetectedDuplicateCopies(button) {
 
       section.appendChild(deleteAll);
       const ignore=document.createElement('button'); ignore.type='button'; ignore.className='dupe-ignore-btn'; ignore.textContent='Ignore this group';
-      ignore.addEventListener('click', () => { ignoredDuplicateKeys.add(group.key); refreshDuplicateDetection(); openDuplicateReview(); });
+      ignore.addEventListener('click', () => {
+        ignoredDuplicateKeys.add(group.key);
+        saveDuplicateReviewPreferences();
+        refreshDuplicateDetection();
+        openDuplicateReview();
+      });
       section.appendChild(ignore); list.appendChild(section);
     });
     overlay.hidden=false; overlay.setAttribute('aria-hidden','false');
@@ -348,12 +369,14 @@ async function deleteAllDetectedDuplicateCopies(button) {
   document.getElementById('dupeReviewBtn')?.addEventListener('click', openDuplicateReview);
   document.getElementById('dupeBannerDismiss')?.addEventListener('click', () => {
     duplicateBannerDismissed = true;
+    saveDuplicateReviewPreferences();
     const banner = document.getElementById('dupeBanner');
     if (banner) banner.hidden = true;
   });
   document.getElementById('scanDuplicatesBtn')?.addEventListener('click', () => {
     ignoredDuplicateKeys.clear();
     duplicateBannerDismissed = false;
+    saveDuplicateReviewPreferences();
     refreshDuplicateDetection();
     openDuplicateReview();
   });
@@ -1530,7 +1553,6 @@ async function deleteAllDetectedDuplicateCopies(button) {
       cardGrid.appendChild(catalogSection);
 
       pagedItems.forEach(({ name, tracks }) => {
-        if (catalogState.status === 'loaded') return;
         const key = albumKey(currentView.artist, name);
         const entry = albumThumbs.get(key);
         const thumbUrl = entry ? entry.url : null;
@@ -2365,12 +2387,8 @@ async function deleteAllDetectedDuplicateCopies(button) {
         ? [selectedId, ...shuffleArray(ids.filter(id => id !== selectedId))]
         : (ids.includes(selectedId) ? ids.slice() : [selectedId, ...ids]));
     const viewIds = (queueContextIds && queueContextIds.length) ? queueContextIds.slice() : computeQueueForView();
-    if (viewIds && viewIds.length){
-      queueIds = buildQueue(viewIds);
-    } else if (!queueIds.length){
-      const ids = currentViewTrackIds();
-      queueIds = buildQueue(ids && ids.length ? ids : playlist.map(t => t.id));
-    }
+    const sourceIds = viewIds && viewIds.length ? viewIds : playlist.map(track => track.id);
+    queueIds = buildQueue(sourceIds);
     activeQueueIds = queueIds.slice();
     loadTrack(index, autoplay);
     renderQueue();
