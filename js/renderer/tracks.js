@@ -1878,7 +1878,7 @@ const titleVariants = [...new Set([
         }
       }
 
-      function onUp(){
+      async function onUp(){
         try{ handle.releasePointerCapture(pointerId); }catch(err){}
         handle.removeEventListener('pointermove', onMove);
         handle.removeEventListener('pointerup', onUp);
@@ -1900,7 +1900,7 @@ const titleVariants = [...new Set([
               let insertAt = toIdx;
               if ((mode === 'list' || mode === 'table') && currentPos === 'bottom') insertAt = toIdx + 1;
               pl.trackIds.splice(insertAt, 0, trackId);
-              dbPutPlaylist(pl);
+              await dbPutPlaylist(pl);
               if (currentView.type === 'playlist' && currentView.id === pl.id){
                 queueIds = pl.trackIds.slice();
                 activeQueueIds = pl.trackIds.slice();
