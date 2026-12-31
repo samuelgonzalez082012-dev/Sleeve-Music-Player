@@ -1279,6 +1279,8 @@
   .smart-track-title{font-size:12px;}
   .smart-track-sub{font-size:10.5px;color:var(--text-dimmer);}
   .smart-track-stat{font-family:var(--mono);font-size:10px;color:var(--text-dimmer);}
+  .overlay-close{width:30px;height:30px;border:1px solid var(--line);background:none;color:var(--text-dim);border-radius:6px;cursor:pointer;font-size:18px;}
+  .overlay-close:hover{background:var(--bg-elevated-2);color:var(--text);}
    .eq-overlay{position:fixed;right:18px;bottom:calc(var(--player-h) + 14px);z-index:11000;display:none;filter:drop-shadow(0 22px 45px rgba(0,0,0,.45));}
   .eq-overlay.open{display:block;animation:eqPopIn .2s var(--ease) both;}
   @keyframes eqPopIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
