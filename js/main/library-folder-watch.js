@@ -139,10 +139,12 @@ function registerLibraryFolderWatch({ ipcMain, app, BrowserWindow }) {
   }
 
   async function start(root) {
-    stopTimer();
-    const realRoot = await fs.promises.realpath(root);
+    if (typeof root !== 'string' || !root.trim()) throw new Error('Choose a valid folder.');
+    const realRoot = await fs.promises.realpath(path.resolve(root));
     const stat = await fs.promises.stat(realRoot);
     if (!stat.isDirectory()) throw new Error('Choose a folder, not a file.');
+    await fs.promises.access(realRoot, fs.constants.R_OK);
+    stopTimer();
     folderPath = realRoot;
     enabled = true;
     pending = new Map();
@@ -171,11 +173,26 @@ function registerLibraryFolderWatch({ ipcMain, app, BrowserWindow }) {
   } catch (_) {}
 
   ipcMain.handle('library-folder-watch:choose', async () => {
-    const focused = BrowserWindow.getFocusedWindow();
-    const options = { title: 'Choose the music folder Sleeve should automatically import', defaultPath: folderPath || app.getPath('music'), properties: ['openDirectory'] };
-    const result = focused ? await dialog.showOpenDialog(focused, options) : await dialog.showOpenDialog(options);
+    let result;
+    try {
+      const focused = BrowserWindow.getFocusedWindow();
+      const options = {
+        title: 'Choose the music folder Sleeve should automatically import',
+        defaultPath: folderPath || app.getPath('music'),
+        properties: ['openDirectory']
+      };
+      result = focused && !focused.isDestroyed()
+        ? await dialog.showOpenDialog(focused, options)
+        : await dialog.showOpenDialog(options);
+    } catch (error) {
+      throw new Error('Sleeve could not open the folder picker: ' + (error && error.message ? error.message : error));
+    }
     if (result.canceled || !result.filePaths?.[0]) return { cancelled: true, watching: enabled, folderPath };
-    return start(result.filePaths[0]);
+    try {
+      return await start(result.filePaths[0]);
+    } catch (error) {
+      throw new Error('Sleeve could not watch the selected folder: ' + (error && error.message ? error.message : error));
+    }
   });
 
   ipcMain.handle('library-folder-watch:stop', async () => {
