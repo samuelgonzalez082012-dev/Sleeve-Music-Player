@@ -22,6 +22,10 @@ assert.match(views, /const sourceIds = viewIds && viewIds\.length \? viewIds : p
 assert.match(views, /queueIds = buildQueue\(sourceIds\)/);
 assert.match(views, /queueContextIds/);
 
+// Disc-specific album playback must pass the chosen ordered IDs into the queue builder.
+assert.match(tracks, /playTrackAt\(playlist\.findIndex\(track => track\.id === ids\[0\]\), true, ids\)/);
+assert.match(tracks, /playTrackAt\(playlist\.findIndex\(track => track\.id === id\), true, albumTracks\.map\(track => track\.id\)\)/);
+
 // 2. Playlist ordering must persist, and the playlist table must use one reorder system.
 assert.match(library, /tx\.oncomplete = resolve/);
 assert.match(tracks, /await dbPutPlaylist\(activePlaylist\)/);
