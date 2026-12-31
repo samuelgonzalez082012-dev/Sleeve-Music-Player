@@ -1804,7 +1804,6 @@ body.preset-spotify .main-topbar,
 body.preset-spotify .main-content,
 body.preset-spotify .player-bar,
 body.preset-spotify .drawer,
-body.preset-spotify .stats-modal,
 body.preset-amazonMusic,
 body.preset-amazonMusic .sidebar,
 body.preset-amazonMusic .main,
@@ -1812,7 +1811,7 @@ body.preset-amazonMusic .main-topbar,
 body.preset-amazonMusic .main-content,
 body.preset-amazonMusic .player-bar,
 body.preset-amazonMusic .drawer,
-body.preset-amazonMusic .stats-modal {
+body.preset-amazonMusic .drawer {
     background-color: var(--bg);
 }
 
