@@ -711,7 +711,7 @@
   }
   .album-detail-more:hover{ background: var(--bg-card-hover); color: var(--text); }
 
-  .album-track-table{ display:flex; flex-direction:column; border-radius: var(--radius-card); overflow:hidden; }
+  .album-track-table{ position:relative; display:flex; flex-direction:column; border-radius: var(--radius-card); overflow:hidden; }
   .album-track-header{
     display:grid; grid-template-columns: 36px 1.4fr 1fr 60px 130px 56px;
     gap:14px; padding:6px 16px 10px; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
@@ -1023,13 +1023,6 @@
 
   /* ---------- Lyrics: playback panel ---------- */
   .stage-text-row{ display:flex; align-items:center; gap:10px; margin-top:10px; }
-  .lyrics-toggle-btn{
-    background:none; border:1px solid var(--line); color:var(--text-dim);
-    font-size:11.5px; padding:4px 11px; border-radius:20px; cursor:pointer;
-    transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background 0.15s var(--ease);
-  }
-  .lyrics-toggle-btn:hover{ color:var(--text); border-color: var(--accent-blue-bright); }
-  .lyrics-toggle-btn.active{ color: var(--accent-blue-bright); border-color: var(--accent-blue-bright); background: rgba(23,171,232,0.1); }
 
   .lyrics-panel{
     display:none; max-height:0; overflow:hidden;
