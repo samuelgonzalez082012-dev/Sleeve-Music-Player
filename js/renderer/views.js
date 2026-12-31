@@ -9,24 +9,17 @@
  * - Restore saved library on start
  */
 
-  // ---------- Home library layout and sorting controls ----------
+  // ---------- Home library layout control ----------
   const libraryViewControls = document.getElementById('libraryViewControls');
-  const librarySortSelect = document.getElementById('librarySortSelect');
   const libraryModeToggle = document.getElementById('libraryModeToggle');
   function syncLibraryViewControls(){
-    if (!libraryViewControls || !librarySortSelect || !libraryModeToggle) return;
+    if (!libraryViewControls || !libraryModeToggle) return;
     const grouped = settings.homeDisplayMode === 'grouped';
-    librarySortSelect.value = settings.homeSortBy || 'title';
     libraryModeToggle.setAttribute('aria-pressed', grouped ? 'true' : 'false');
     libraryModeToggle.querySelectorAll('.library-mode-option').forEach(option => {
       option.classList.toggle('active', option.dataset.mode === (grouped ? 'grouped' : 'flat'));
     });
   }
-  librarySortSelect?.addEventListener('change', () => {
-    settings.homeSortBy = librarySortSelect.value;
-    saveSettings();
-    scheduleRender(searchInput.value);
-  });
   libraryModeToggle?.addEventListener('click', () => {
     settings.homeDisplayMode = settings.homeDisplayMode === 'grouped' ? 'flat' : 'grouped';
     saveSettings();
