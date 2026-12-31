@@ -270,16 +270,6 @@ function getDownloadsRoot(app) {
   return path.join(musicPath, 'Sleeve Downloads');
 }
 
-function uniqueDestinationSync(directory, fileName, reservedPaths = new Set()) {
-  const safe = sanitizeFileName(fileName);
-  const ext = path.extname(safe);
-  const stem = path.basename(safe, ext);
-  let candidate = path.join(directory, safe);
-  let index = 2;
-  while (fs.existsSync(candidate) || reservedPaths.has(path.resolve(candidate))) candidate = path.join(directory, `${stem} (${index++})${ext}`);
-  return candidate;
-}
-
 async function uniqueDestination(directory, fileName) {
   const safe = sanitizeFileName(fileName);
   const ext = path.extname(safe);
@@ -428,29 +418,6 @@ function extractZipEntryBuffer(zipBuffer, entry) {
 
 function extractZipAudioBuffers(zipBuffer) {
   return listSafeZipAudioEntries(zipBuffer).map((entry) => ({ name: entry.name, bytes: extractZipEntryBuffer(zipBuffer, entry) }));
-}
-
-async function extractZipToSleeveDownloads(zipPath, app) {
-  const root = getDownloadsRoot(app);
-  const zipBuffer = await fs.promises.readFile(zipPath);
-  const entries = listSafeZipAudioEntries(zipBuffer);
-  if (!entries.length) return [];
-  const folderName = sanitizeFileName(`${path.basename(zipPath, path.extname(zipPath))} - extracted`);
-  let outputDir = path.join(root, folderName);
-  let suffix = 2;
-  while (true) {
-    try { await fs.promises.access(outputDir); outputDir = path.join(root, `${folderName} (${suffix++})`); }
-    catch (_) { break; }
-  }
-  await fs.promises.mkdir(outputDir, { recursive: true });
-  const written = [];
-  for (const entry of entries) {
-    const bytes = extractZipEntryBuffer(zipBuffer, entry);
-    const destination = await uniqueDestination(outputDir, entry.name);
-    await fs.promises.writeFile(destination, bytes, { flag: 'wx' });
-    written.push({ path: path.resolve(destination), name: path.basename(destination), size: bytes.length });
-  }
-  return written;
 }
 
 async function readCompletedDownload(rawPath, dependencies) {
