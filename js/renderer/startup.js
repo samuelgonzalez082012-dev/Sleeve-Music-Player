@@ -722,10 +722,9 @@ function setAllStemTimes(time) {
   });
 }
 
-function playAllStems() {
-  const playPromises = Object.values(stemAudio).map((audio) => {
-    try {
-      return audiomCustomPresets.find((preset) => preset.id === id)
+function getStemPresetById(id) {
+  return stemPresetCore.BUILT_IN_PRESETS.find((preset) => preset.id === id)
+    || stemCustomPresets.find((preset) => preset.id === id)
     || null;
 }
 
