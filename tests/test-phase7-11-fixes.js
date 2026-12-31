@@ -19,6 +19,8 @@ const playlists = read('js/renderer/playlists.js');
 const startup = read('js/renderer/startup.js');
 const tracks = read('js/renderer/tracks.js');
 const updates = read('js/main/updates.js');
+const downloads = read('js/main/downloads.js');
+const mainFindMusic = read('js/main/find-music.js');
 const presetSource = presetCss;
 
 // 7. Dynamic artwork has its own settings section and Settings tab.
@@ -67,8 +69,10 @@ assert.doesNotMatch(settings, /smartRecentlyAdded|smartRecentlyPlayed|smartMostP
 assert.doesNotMatch(startup, /writeMiniState|playAllStems|pauseAllStems/);
 assert.doesNotMatch(tracks, /function deleteTrack\(/);
 assert.doesNotMatch(updates, /APP_SHELL_RESOURCES/);
-assert.doesNotMatch(presetSource, /\.(side-panel|settings-panel|settings-modal|library-panel|primary-btn|play-button|accent-text|sidebar-item|nav-link|secondary-text|text-muted|hairlines-off)(?![A-Za-z0-9_-])/);
-for (const retiredClass of ['track-delete-btn','track-meta-btn','track-add-btn','track-lyrics-btn','track-rename-btn','dupe-row','card-select-check','artist-radio-feature']) {
+assert.doesNotMatch(downloads, /function uniqueDestinationSync|function extractZipToSleeveDownloads/);
+assert.doesNotMatch(mainFindMusic, /function searchTasteRecommendations/);
+assert.doesNotMatch(presetSource, /\.(side-panel|settings-panel|settings-modal|library-panel|primary-btn|play-button|accent-text|sidebar-item|nav-link|secondary-text|text-muted|hairlines-off|progress-fill)(?![A-Za-z0-9_-])/);
+for (const retiredClass of ['track-delete-btn','track-meta-btn','track-add-btn','track-lyrics-btn','track-rename-btn','dupe-row','card-select-check','artist-radio-feature','smart-home-wrap','smart-section','smart-track-row']) {
   assert.doesNotMatch(mainCss, new RegExp('\\.' + retiredClass + '(?![A-Za-z0-9_-])'));
 }
 assert.match(mainCss, /\.library-view-controls/);
