@@ -2478,12 +2478,10 @@ body.reduce-motion .visualizer-canvas{mix-blend-mode:normal;}
 
 /* Home library sort + flat/grouped view switch */
 .library-view-controls{display:flex;align-items:center;gap:9px;margin:10px 0 14px;padding:0 2px}
-.library-sort-control{display:inline-flex;align-items:center;gap:8px;color:var(--text-dimmer);font-size:11px;font-weight:700}
-.library-sort-control select{min-width:132px;border:1px solid var(--line-bright);border-radius:8px;background:var(--bg-elevated-2);color:var(--text);padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}
 .library-mode-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-bright);border-radius:9px;background:var(--bg-elevated-2);color:var(--text-dim);font:inherit;font-size:11px;cursor:pointer}
 .library-mode-option{padding:5px 9px;border-radius:6px;white-space:nowrap}
 .library-mode-option.active{background:var(--accent-blue);color:#fff;font-weight:750}
-@media(max-width:600px){.library-view-controls{flex-wrap:wrap}.library-sort-control{flex:1}.library-sort-control select{flex:1;min-width:0}}
+@media(max-width:600px){.library-view-controls{flex-wrap:wrap}}
 
 
 /* Library management: batch actions and automatic folder sync */
@@ -3440,3 +3438,53 @@ body.theme-tidal .library-mode-option.active *{color:#111!important}
 /* Stronger contrast always separates the navigation rail from page content. */
 body.high-contrast .sidebar{border-right:1px solid var(--line-bright)!important}
 body.high-contrast .top-page-nav{border-color:var(--line-bright)}
+
+
+/* Phase 8 — Browse and Artist Radio controls stay legible and keyboard-accessible. */
+.browse-switch-btn{color:var(--text)!important}
+.browse-switch-btn:hover{background:var(--bg-elevated-2);color:var(--text)!important}
+.browse-switch-btn:focus-visible,
+.artist-radio-card-art:focus-visible,
+.artist-radio-card-play:focus-visible,
+.artist-radio-primary:focus-visible,
+.artist-radio-secondary:focus-visible,
+.artist-radio-links button:focus-visible{
+  outline:2px solid var(--accent-blue-bright);
+  outline-offset:3px;
+}
+.artist-radio-card-play:hover,.artist-radio-primary:hover{filter:brightness(1.08)}
+.artist-radio-secondary:hover{border-color:var(--accent-blue-bright);background:var(--bg-elevated-2)}
+.artist-radio-card-art{min-height:160px}
+.artist-radio-home-grid{scroll-padding-inline:4px}
+.artist-radio-feature-art{background-color:var(--bg-elevated)}
+@media(max-width:680px){
+  .artist-radio-home-heading{align-items:flex-start;flex-direction:column;gap:5px}
+  .artist-radio-page-hero{align-items:flex-start;flex-direction:column;gap:12px;padding:16px;min-height:0}
+  .artist-radio-page-heading h2{font-size:clamp(30px,9vw,44px)}
+}
+
+/* Phase 9 — clear navigation states and stable pagination placement. */
+.top-page-nav .nav-item{color:var(--text)!important}
+.top-page-nav .nav-item:hover{color:var(--text)!important;border-color:var(--line-bright)}
+.top-page-nav .nav-item:focus-visible{
+  outline:2px solid var(--accent-blue-bright);
+  outline-offset:2px;
+}
+.top-page-nav .nav-item.active{color:#fff!important}
+.pagination-controls{
+  width:100%;
+  box-sizing:border-box;
+  flex-wrap:wrap;
+  scroll-margin-top:18px;
+}
+.pagination-pages{min-width:0;max-width:100%}
+.pagination-btn:focus-visible,.pagination-page-btn:focus-visible{
+  outline:2px solid var(--accent-blue-bright);
+  outline-offset:2px;
+}
+@media(max-width:620px){
+  .pagination-controls{gap:8px;margin:16px 0 28px;padding:10px}
+  .pagination-info{order:3;flex:1 1 100%;min-width:0}
+  .pagination-pages{flex:1 1 100%;gap:5px}
+  .pagination-btn{padding:8px 10px}
+}
