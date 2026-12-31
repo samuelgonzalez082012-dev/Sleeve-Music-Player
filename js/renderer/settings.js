@@ -65,11 +65,6 @@
     topPageNavigation: false,
     navPositions: null,
     appPreset: 'sleeve',
-    smartCollapsed: {},
-    smartRecentlyAdded: true,
-    smartRecentlyPlayed: true,
-    smartMostPlayed: false,
-    smartNeverPlayed: false,
   };
 
   const ACCENTS = {
