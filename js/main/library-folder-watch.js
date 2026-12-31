@@ -176,9 +176,24 @@ function registerLibraryFolderWatch({ ipcMain, app, BrowserWindow }) {
     let result;
     try {
       const focused = BrowserWindow.getFocusedWindow();
+      let defaultPath = app.getPath('music');
+      if (folderPath) {
+        try {
+          const savedFolder = await fs.promises.stat(folderPath);
+          if (savedFolder.isDirectory()) defaultPath = folderPath;
+        } catch (_) {
+          // A previously watched folder may have been moved or disconnected.
+          // Fall back to the Music directory rather than opening a dead path.
+        }
+      }
+      try {
+        await fs.promises.access(defaultPath, fs.constants.R_OK);
+      } catch (_) {
+        defaultPath = app.getPath('home');
+      }
       const options = {
         title: 'Choose the music folder Sleeve should automatically import',
-        defaultPath: folderPath || app.getPath('music'),
+        defaultPath,
         properties: ['openDirectory']
       };
       result = focused && !focused.isDestroyed()
