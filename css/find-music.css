@@ -159,104 +159,17 @@ body.find-music-open { overflow: hidden; }
 .find-music-source-note{margin:10px 0 0;color:var(--fm-muted,#8f969f);font-size:10px;line-height:1.45;overflow-wrap:anywhere}
 .find-music-open-audio-card .find-music-watch-note{margin-top:12px}
 @media(max-width:680px){.find-music-open-audio-result-header{display:block}.find-music-license-pill{max-width:100%;margin-top:8px}.find-music-open-audio-file{align-items:flex-start}.find-music-open-audio-file .find-music-secondary{flex-shrink:0}}
-
-/* Spotify playlist/album metadata view: scoped styles keep the rest of Sleeve unchanged. */
-.fm-spotify-card { border: 1px solid var(--fm-border, rgba(128, 146, 168, .28)); }
-.fm-spotify-pill { flex: 0 0 auto; border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 750; letter-spacing: .04em; color: var(--fm-muted, #aeb9c9); background: rgba(128, 146, 168, .12); text-transform: uppercase; }
-.fm-spotify-connect-row, .fm-spotify-link-row { display: flex; align-items: end; gap: 12px; margin-top: 16px; }
-.fm-spotify-client-wrap, .fm-spotify-url-wrap { display: flex; flex: 1 1 360px; min-width: 0; flex-direction: column; gap: 6px; }
-.fm-spotify-client-wrap input, .fm-spotify-url-wrap input { width: 100%; box-sizing: border-box; min-height: 42px; }
-.fm-spotify-progress-wrap { margin-top: 13px; padding: 12px; border-radius: 10px; background: rgba(128, 146, 168, .09); }
-.fm-spotify-progress-line { display: flex; gap: 10px; justify-content: space-between; align-items: baseline; font-size: 12px; margin-bottom: 8px; }
 #fmSpotifyProgress { display: block; width: 100%; height: 8px; accent-color: #22c55e; }
-.fm-spotify-collection-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 0 9px; margin-top: 12px; border-top: 1px solid var(--fm-border, rgba(128, 146, 168, .2)); }
-.fm-spotify-collection-title h4 { margin: 0; font-size: 16px; line-height: 1.35; }
-.fm-spotify-collection-title p { margin: 4px 0 0; color: var(--fm-muted, #aeb9c9); font-size: 12px; }
-.fm-spotify-collection-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.fm-spotify-tracks { display: grid; gap: 7px; margin-top: 8px; }
-.fm-spotify-track { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 10px; background: rgba(128, 146, 168, .06); border: 1px solid rgba(128, 146, 168, .12); }
-.fm-spotify-track-number { color: var(--fm-muted, #aeb9c9); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
-.fm-spotify-track-details { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.fm-spotify-track-name { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
-.fm-spotify-track-subtitle { color: var(--fm-muted, #aeb9c9); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
-.fm-spotify-track-actions { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 8px; }
-.fm-spotify-album-button { font-size: 12px; padding: 7px 10px; white-space: nowrap; }
-.fm-spotify-track-unavailable { opacity: .72; }
 @media (max-width: 700px) {
-  .fm-spotify-connect-row, .fm-spotify-link-row { align-items: stretch; flex-direction: column; }
-  .fm-spotify-connect-row > button, .fm-spotify-link-row > button { width: 100%; }
-  .fm-spotify-track { grid-template-columns: 22px minmax(0, 1fr); }
-  .fm-spotify-track-actions { grid-column: 2; justify-content: start; }
-  .fm-spotify-track-actions .find-music-secondary { white-space: normal; }
 }
-.fm-spotify-tracks[hidden], .fm-spotify-progress-wrap[hidden], .fm-spotify-collection-header[hidden] { display: none !important; }
-
-/* In-app licensed-download actions; store/reference links stay external. */
-.fm-spotify-download-button { font-size: 12px; padding: 7px 10px; white-space: nowrap; }
-.fm-spotify-collection-actions .find-music-primary { white-space: normal; }
 
 
-/* Focused, Antra-inspired quick-link workflow. The existing manual tools remain
-   intact in a collapsed disclosure underneath it. */
-.fm-quick-download-card {
+/* Focused{
   border: 1px solid rgba(118, 159, 132, .34);
   background: linear-gradient(145deg, rgba(43, 81, 61, .14), rgba(18, 25, 35, .96) 45%);
   gap: 17px;
 }
-.fm-quick-brand-row { display: flex; align-items: center; gap: 15px; }
-.fm-quick-mark {
-  width: 48px; height: 48px; flex: 0 0 48px; border-radius: 14px;
-  display: flex; align-items: center; justify-content: center; gap: 3px;
-  background: rgba(67, 143, 96, .18); border: 1px solid rgba(111, 191, 137, .2);
-}
-.fm-quick-mark span { width: 4px; border-radius: 99px; background: #8ad8a3; display: block; }
-.fm-quick-mark span:nth-child(1) { height: 14px; }
-.fm-quick-mark span:nth-child(2) { height: 25px; }
-.fm-quick-mark span:nth-child(3) { height: 19px; }
-.fm-quick-brand-copy { min-width: 0; }
-.fm-quick-eyebrow { color: #98cda9; font-size: 10px; letter-spacing: .12em; font-weight: 800; }
-.fm-quick-brand-copy h3 { margin: 4px 0 0; font-size: 21px; letter-spacing: -.035em; line-height: 1.2; }
-.fm-quick-brand-copy p { margin: 6px 0 0; font-size: 13px; line-height: 1.5; max-width: 690px; }
-.fm-quick-supported-note { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 9px; background: rgba(128,146,168,.07); color: var(--fm-muted, #aeb9c9); font-size: 11px; line-height: 1.5; }
-.fm-quick-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #78c88f; box-shadow: 0 0 0 3px rgba(120,200,143,.1); flex: 0 0 7px; }
-.fm-quick-download-card .fm-spotify-link-row { margin-top: 0; align-items: end; }
-.fm-quick-download-card .fm-spotify-url-wrap label { font-size: 12px; margin-bottom: 8px; }
-.fm-quick-download-card .fm-spotify-url-wrap input { min-height: 48px; font-size: 14px; border-radius: 11px; padding: 0 14px; }
-.fm-quick-download-card .fm-quick-resolve-button { min-height: 48px; border-radius: 11px; padding-left: 20px; padding-right: 20px; font-weight: 750; }
-.fm-quick-download-card #fmSpotifyStatus { font-size: 12px; }
-.fm-quick-connection-details { border-top: 1px solid var(--fm-border, rgba(128,146,168,.18)); padding-top: 12px; }
-.fm-quick-connection-details summary, .fm-advanced-tools > summary {
-  cursor: pointer; user-select: none; list-style: none; display: flex; align-items: center; gap: 8px;
-  color: var(--fm-muted, #aeb9c9); font-weight: 700; font-size: 12px;
-}
-.fm-quick-connection-details summary::-webkit-details-marker, .fm-advanced-tools > summary::-webkit-details-marker { display: none; }
-.fm-quick-connection-details summary::before, .fm-advanced-tools > summary::before { content: '+'; font-size: 17px; line-height: 1; color: #8ad8a3; }
-.fm-quick-connection-details[open] summary::before, .fm-advanced-tools[open] > summary::before { content: '−'; }
-.fm-quick-connection-details > p { margin: 8px 0 12px; color: var(--fm-muted, #aeb9c9); font-size: 11px; line-height: 1.5; }
-.fm-quick-connection-body { display: grid; gap: 9px; padding-top: 10px; }
-.fm-quick-connection-body .fm-spotify-connect-row { margin-top: 0; }
-.fm-quick-legal-note { margin: 0 !important; color: var(--fm-muted, #aeb9c9) !important; font-size: 11px !important; line-height: 1.55 !important; }
-.fm-advanced-tools { border-top: 1px solid var(--fm-border, rgba(128,146,168,.18)); padding-top: 15px; }
-.fm-advanced-tools > summary { color: #c4ccda; font-size: 13px; }
-.fm-advanced-tools-body { display: flex; flex-direction: column; gap: 14px; padding-top: 14px; }
-.fm-advanced-tools-body .find-music-card { margin: 0; }
-.fm-spotify-collection-header { justify-content: flex-start; align-items: center; }
-.fm-spotify-cover { width: 64px; height: 64px; flex: 0 0 64px; object-fit: cover; border-radius: 9px; background: rgba(128,146,168,.1); }
-.fm-spotify-collection-title { min-width: 180px; flex: 1 1 260px; }
-.fm-spotify-collection-title h4 { font-size: 17px; }
-.fm-spotify-collection-actions .find-music-primary { min-height: 40px; padding-left: 18px; padding-right: 18px; font-weight: 750; }
-.fm-spotify-track { transition: border-color .15s ease, background .15s ease; }
-.fm-spotify-track:hover { border-color: rgba(128,146,168,.28); background: rgba(128,146,168,.09); }
-.fm-spotify-track-name { font-size: 13px; }
-.fm-spotify-track-actions .find-music-secondary { white-space: nowrap; }
-.fm-spotify-progress-wrap progress { width: 100%; accent-color: #78c88f; height: 7px; }
 @media (max-width: 720px) {
-  .fm-quick-brand-copy h3 { font-size: 18px; }
-  .fm-quick-brand-row { align-items: flex-start; }
-  .fm-quick-mark { width: 42px; height: 42px; flex-basis: 42px; }
-  .fm-quick-download-card .fm-spotify-link-row { flex-direction: column; align-items: stretch; }
-  .fm-quick-download-card .fm-spotify-link-row > button { width: 100%; }
-  .fm-spotify-cover { width: 52px; height: 52px; flex-basis: 52px; }
 }
 
 /* Premium-free Antra-style import workflow */
