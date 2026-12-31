@@ -27,10 +27,6 @@ function readMiniState(){
   }
 }
 
-function writeMiniState(state){
-  try { localStorage.setItem(MINI_STATE_KEY, JSON.stringify(state)); } catch (e) {}
-}
-
 if (isMiniPlayerWindow) {
   const state = readMiniState();
 
@@ -729,31 +725,7 @@ function setAllStemTimes(time) {
 function playAllStems() {
   const playPromises = Object.values(stemAudio).map((audio) => {
     try {
-      return audio.play();
-    } catch (e) {
-      return null;
-    }
-  });
-
-  Promise.allSettled(playPromises);
-  setPlayingUI(true);
-  notifyVisualizerPlaybackState();
-}
-
-function pauseAllStems() {
-  Object.values(stemAudio).forEach((audio) => {
-    try {
-      audio.pause();
-    } catch (e) {}
-  });
-
-  setPlayingUI(false);
-  notifyVisualizerPlaybackState();
-}
-
-function getStemPresetById(id) {
-  return stemPresetCore.BUILT_IN_PRESETS.find((preset) => preset.id === id)
-    || stemCustomPresets.find((preset) => preset.id === id)
+      return audiomCustomPresets.find((preset) => preset.id === id)
     || null;
 }
 
