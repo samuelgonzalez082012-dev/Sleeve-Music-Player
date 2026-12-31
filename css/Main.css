@@ -3441,8 +3441,8 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
 
 
 /* Phase 8 — Browse and Artist Radio controls stay legible and keyboard-accessible. */
-.browse-switch-btn{color:var(--text)!important}
-.browse-switch-btn:hover{background:var(--bg-elevated-2);color:var(--text)!important}
+ .browse-switch-btn{color:var(--text)}
+.browse-switch-btn:hover{background:var(--bg-elevated-2);color:var(--text)}
 .browse-switch-btn:focus-visible,
 .artist-radio-card-art:focus-visible,
 .artist-radio-card-play:focus-visible,
@@ -3470,7 +3470,7 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
   outline:2px solid var(--accent-blue-bright);
   outline-offset:2px;
 }
-.top-page-nav .nav-item.active{color:#fff!important}
+
 .pagination-controls{
   width:100%;
   box-sizing:border-box;
