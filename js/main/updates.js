@@ -25,15 +25,6 @@ const RENDERER_FILES = [
   'playlists.js', 'views.js', 'find-music.js', 'addons.js', 'theme-studio.js'
 ].map((name) => 'js/renderer/' + name);
 const MAIN_MODULES = new Set(['network.js', 'downloads.js', 'find-music.js', 'preload.js']);
-const APP_SHELL_RESOURCES = new Set([
-  'html/index.html',
-  'css/Main.css',
-  'css/Preset-overide.css',
-  'css/find-music.css',
-  'css/spotdl-integration.css',
-  'css/theme-studio.css'
-]);
-
 function isSafeRelativePath(value) {
   if (typeof value !== 'string' || !value || value.length > 240 ||
       value.startsWith('/') || value.includes('\\') || path.posix.isAbsolute(value)) return false;
