@@ -1117,7 +1117,7 @@
         }
       }
       activeQueueIds = ids;
-      if (ids.length) playTrackAt(playlist.findIndex(track => track.id === ids[0]), true);
+      if (ids.length) playTrackAt(playlist.findIndex(track => track.id === ids[0]), true, ids);
     };
     albumDetail.querySelector('.album-detail-play').addEventListener('click', () => playAlbumSelection(albumTracks, false));
     albumDetail.querySelector('.album-detail-shuffle').addEventListener('click', () => playAlbumSelection(albumTracks, true));
@@ -1182,7 +1182,7 @@
         const id = Number(row.dataset.trackId);
         if (handleTrackSelectionClick(id, event, row)) return;
         activeQueueIds = albumTracks.map(track => track.id);
-        playTrackAt(playlist.findIndex(track => track.id === id), true);
+        playTrackAt(playlist.findIndex(track => track.id === id), true, albumTracks.map(track => track.id));
       });
     });
   }
