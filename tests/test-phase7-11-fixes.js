@@ -12,7 +12,9 @@ const html = read('html/index.html');
 const settings = read('js/renderer/settings.js');
 const views = read('js/renderer/views.js');
 const mainCss = read('css/Main.css');
-const presetCss = read('css/Preset-overide.css');\nconst findMusic = read('js/renderer/find-music.js');\nconst findMusicCss = read('css/find-music.css');
+const presetCss = read('css/Preset-overide.css');
+const findMusic = read('js/renderer/find-music.js');
+const findMusicCss = read('css/find-music.css');
 
 // 7. Dynamic artwork has its own settings section and Settings tab.
 assert.match(html, /class="drawer-section dynamic-artwork-settings-section"/);
@@ -26,7 +28,8 @@ for (const id of [
   'thumbnailFitSeg'
 ]) {
   assert.match(html, new RegExp('id="' + id + '"'));
-  assert.match(settings, new RegExp("getElementById\\('" + id + "'\\)"));
+  if (id === 'thumbnailFitSeg') assert.match(settings, /setSegmented\('thumbnailFitSeg'/);
+  else assert.match(settings, new RegExp("getElementById\\('" + id + "'\\)"));
 }
 
 // 8. Browse and Artist Radio controls have visible keyboard focus and responsive styling.
@@ -51,7 +54,12 @@ assert.doesNotMatch(settings, /settingsStatsSection|statsOverlay|settingsStats/)
 
 // 11. Guard against reintroducing the known orphaned sort selector and legacy settings UI.
 const sourceBundle = html + '\n' + settings + '\n' + views + '\n' + mainCss + '\n' + presetCss;
-assert.doesNotMatch(sourceBundle, /library-sort-control|librarySortSelect|settingsStatsSection|statsOverlay|topPageNavItems|profileRadioCover|profileRadioSimilar|partialAlbumsForRange/);\nassert.doesNotMatch(findMusic, /const escapeHtml/);\nassert.doesNotMatch(findMusicCss, /fm-spotify-card|fm-quick-download-card/);\nfor (const retiredClass of ['track-delete-btn','track-meta-btn','track-add-btn','track-lyrics-btn','track-rename-btn','dupe-row','card-select-check','artist-radio-feature']) {\n  assert.doesNotMatch(mainCss, new RegExp('\\\\.' + retiredClass + '(?![A-Za-z0-9_-])'));\n}
+assert.doesNotMatch(sourceBundle, /library-sort-control|librarySortSelect|settingsStatsSection|statsOverlay|topPageNavItems|profileRadioCover|profileRadioSimilar|partialAlbumsForRange/);
+assert.doesNotMatch(findMusic, /const escapeHtml/);
+assert.doesNotMatch(findMusicCss, /fm-spotify-card|fm-quick-download-card/);
+for (const retiredClass of ['track-delete-btn','track-meta-btn','track-add-btn','track-lyrics-btn','track-rename-btn','dupe-row','card-select-check','artist-radio-feature']) {
+  assert.doesNotMatch(mainCss, new RegExp('\\.' + retiredClass + '(?![A-Za-z0-9_-])'));
+}
 assert.match(mainCss, /\.library-view-controls/);
 assert.match(mainCss, /\.library-mode-toggle/);
 
