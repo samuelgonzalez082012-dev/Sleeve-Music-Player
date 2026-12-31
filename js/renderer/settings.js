@@ -1179,7 +1179,7 @@
     const mainContent = document.querySelector('.main-content');
     if (mainContent && customizeDrawer.parentElement !== mainContent) mainContent.appendChild(customizeDrawer);
     document.body.classList.add('settings-page-active');
-    customizeDrawer.classList.add('open');
+    customizeDrawer.classList.remove('open');
     drawerOverlay.classList.remove('open');
     navCustomize.classList.add('active');
 
@@ -1188,7 +1188,6 @@
     syncDrawerControls();
     syncAudioOutputControls();
 
-    renderStats();
     refreshResourceUpdateStatus();
     refreshResourceAutoCheckPreference();
 }
