@@ -163,8 +163,7 @@
           <div id="listeningHistoryContent" aria-live="polite"></div>
         </section>
         <div class="library-view-controls" id="libraryViewControls" style="display:none;">
-          <label class="library-sort-control" for="librarySortSelect"><span>Sort</span><select id="librarySortSelect" aria-label="Sort music"><option value="title">Title</option><option value="artist">Artist</option><option value="album">Album</option><option value="recent">Recently added</option><option value="played">Most played</option></select></label>
-          <button class="library-mode-toggle" id="libraryModeToggle" type="button" aria-pressed="false" title="Switch between flat and grouped library views"><span class="library-mode-option active" data-mode="flat">List</span><span class="library-mode-option" data-mode="grouped">Grouped</span></button>
+          <button class="library-mode-toggle" id="libraryModeToggle" type="button" aria-label="Switch between flat and grouped library views" aria-pressed="false" title="Switch between flat and grouped library views"><span class="library-mode-option active" data-mode="flat">List</span><span class="library-mode-option" data-mode="grouped">Grouped</span></button>
         </div>
         <button class="back-link" id="viewBackBtn" type="button" style="display:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -664,6 +663,11 @@
           <span>Thumbnail in now playing</span>
           <label class="switch"><input type="checkbox" id="toggleNowPlayingThumb"><span class="switch-track"></span></label>
         </div>
+      </div>
+
+      <div class="drawer-section dynamic-artwork-settings-section">
+        <div class="drawer-section-title">Dynamic artwork</div>
+        <p class="drawer-hint">Use the current track artwork as a soft background in the Now Playing area, then tune its appearance.</p>
         <div class="drawer-toggle-row">
           <span>Dynamic artwork background</span>
           <label class="switch"><input type="checkbox" id="toggleDynamicArtworkBackground" checked><span class="switch-track"></span></label>
