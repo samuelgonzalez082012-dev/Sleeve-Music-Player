@@ -82,13 +82,6 @@
     btn.title = repeatMode === 'off' ? 'Repeat off' : repeatMode === 'all' ? 'Repeat all' : 'Repeat one';
   }
 
-  function getEffectiveQueueIds(){
-    let ids = getQueueIds();
-    if (ids.length > 0) return ids.slice();
-    ids = currentViewTrackIds();
-    return ids.length ? ids : playlist.map(t => t.id);
-  }
-
   function renderQueue(){
     const list = document.getElementById('queueList');
     if (!list) return;
