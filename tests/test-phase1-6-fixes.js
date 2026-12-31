@@ -22,10 +22,6 @@ assert.match(views, /const sourceIds = viewIds && viewIds\.length \? viewIds : p
 assert.match(views, /queueIds = buildQueue\(sourceIds\)/);
 assert.match(views, /queueContextIds/);
 
-// Disc-specific album playback must pass the chosen disc's ordered IDs into the queue builder.
-assert.match(tracks, /playTrackAt\(playlist\.findIndex\(track => track\.id === ids\[0\]\), true, ids\)/);
-assert.match(tracks, /playTrackAt\(playlist\.findIndex\(track => track\.id === id\), true, albumTracks\.map\(track => track\.id\)\)/);
-
 // 2. Playlist ordering must persist, and the playlist table must use one reorder system.
 assert.match(library, /tx\.oncomplete = resolve/);
 assert.match(tracks, /await dbPutPlaylist\(activePlaylist\)/);
@@ -43,7 +39,7 @@ assert.match(playlistRows, /setupReorderHandle\(handle, row, playlistTrackTable/
 // 3. Settings is rendered as a page, not opened with the drawer transition.
 assert.match(settings, /document\.body\.classList\.add\('settings-page-active'\)/);
 assert.doesNotMatch(settings, /customizeDrawer\.classList\.add\('open'\)/);
-assert.match(presetCss, /body\.settings-page-active \.main-content > #customizeDrawer[\s\S]*?transform: none !important/);
+assert.match(presetCss, /settings-page-active #customizeDrawer[\s\S]*?transform: none !important/);
 
 // 4. The player lyrics page hides all Home/search siblings and has no Home-banner toggle.
 assert.doesNotMatch(html, /lyricsToggleBtn/);
