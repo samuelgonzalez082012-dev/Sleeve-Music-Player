@@ -353,13 +353,25 @@
     const db = await openDB();
     if (!db) return;
     try{
-      const tx = db.transaction(PLAYLIST_STORE, 'readwrite');
-      tx.objectStore(PLAYLIST_STORE).put({
-        id: pl.id, name: pl.name, type: pl.type || 'music',
-        trackIds: pl.trackIds, thumb: pl.thumb || null,
-        isSmart: !!pl.isSmart, smartRules: pl.smartRules || null
+      await new Promise((resolve, reject) => {
+        let tx;
+        try {
+          tx = db.transaction(PLAYLIST_STORE, 'readwrite');
+          tx.objectStore(PLAYLIST_STORE).put({
+            id: pl.id, name: pl.name, type: pl.type || 'music',
+            trackIds: Array.isArray(pl.trackIds) ? pl.trackIds.slice() : [],
+            thumb: pl.thumb || null,
+            isSmart: !!pl.isSmart, smartRules: pl.smartRules || null
+          });
+        } catch (error) { reject(error); return; }
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error || new Error('Could not save playlist.'));
+        tx.onabort = () => reject(tx.error || new Error('Playlist save was cancelled.'));
       });
-    }catch(err){ console.warn('Sleeve: could not save playlist', err); }
+    } catch (err) {
+      console.warn('Sleeve: could not save playlist', err);
+      return;
+    }
     scheduleLocalNetworkLibrarySync();
   }
 

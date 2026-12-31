@@ -1146,7 +1146,7 @@
       else if (heading === 'customize') currentSection = 'customization';
       else {
         const title = sectionTitle(element);
-        if (title.includes('duplicate') || title === 'stats') currentSection = 'library';
+        if (title.includes('duplicate')) currentSection = 'library';
         else if (title.includes('audio visualizer') || title.includes('audio output') || title === 'behavior') currentSection = 'playback';
         else if (['headings','library view','sidebar row density','card size','video player size','spacing','main sidebar width','overall app scale','mini player size','navigation','navigation placement'].includes(title)) currentSection = 'customization';
       }
@@ -1179,7 +1179,7 @@
     const mainContent = document.querySelector('.main-content');
     if (mainContent && customizeDrawer.parentElement !== mainContent) mainContent.appendChild(customizeDrawer);
     document.body.classList.add('settings-page-active');
-    customizeDrawer.classList.add('open');
+    customizeDrawer.classList.remove('open');
     drawerOverlay.classList.remove('open');
     navCustomize.classList.add('active');
 
@@ -1188,7 +1188,6 @@
     syncDrawerControls();
     syncAudioOutputControls();
 
-    renderStats();
     refreshResourceUpdateStatus();
     refreshResourceAutoCheckPreference();
 }

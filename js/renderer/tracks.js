@@ -39,10 +39,18 @@
     if (stopLibraryFolderWatchBtn) stopLibraryFolderWatchBtn.hidden = !watching;
   }
   watchLibraryFolderBtn?.addEventListener('click', async () => {
+    const chooseFolder = window.electronAPI?.libraryFolderWatchChoose;
+    if (typeof chooseFolder !== 'function') {
+      alert('Folder watching is unavailable in this Sleeve build. Restart the app after updating it.');
+      return;
+    }
     try {
-      const status = await window.electronAPI?.libraryFolderWatchChoose?.();
-      if (status && !status.cancelled) renderLibraryFolderWatchStatus(status);
-    } catch (error) { alert('Sleeve could not watch that folder: ' + (error.message || error)); }
+      const status = await chooseFolder();
+      if (!status) throw new Error('The folder picker did not return a result.');
+      if (!status.cancelled) renderLibraryFolderWatchStatus(status);
+    } catch (error) {
+      alert('Sleeve could not watch that folder: ' + (error.message || error));
+    }
   });
   stopLibraryFolderWatchBtn?.addEventListener('click', async () => {
     try { renderLibraryFolderWatchStatus(await window.electronAPI?.libraryFolderWatchStop?.()); }
@@ -1191,18 +1199,11 @@
     const visibleTrackMarkup = visibleTracks.map((t, index) => {
       const artist = (t.artist || '').trim() || 'Unknown Artist';
       const album = (t.album || '').trim() || 'Unknown Album';
-      const previous = index > 0 ? visibleTracks[index - 1] : null;
-      const previousArtist = previous ? ((previous.artist || '').trim() || 'Unknown Artist') : null;
-      const previousAlbum = previous ? ((previous.album || '').trim() || 'Unknown Album') : null;
-      const groupLabels = activePlaylist.sortByAlbumArtist
-        ? (artist !== previousArtist ? '<div class="playlist-track-group-label artist">' + escapeHtml(artist) + '</div>' : '')
-          + (artist !== previousArtist || album !== previousAlbum ? '<div class="playlist-track-group-label album">' + escapeHtml(album) + '</div>' : '')
-        : '';
       const albumArt = albumThumbs.get(albumKey(artist, album));
       const trackArt = t.thumbUrl
         ? (t.thumbKind === 'video' ? '<video src="' + escapeHtml(t.thumbUrl) + '" muted loop autoplay playsinline preload="metadata"></video>' : '<img src="' + escapeHtml(t.thumbUrl) + '" loading="lazy" decoding="async" alt="">')
         : (albumArt ? albumArtMarkup(albumArt, t.title) : iconFor(t.kind));
-      return groupLabels + '<div class="album-track-row playlist-track-row' + (libraryIndices.get(t.id) === currentIndex ? ' active' : '') + '" data-track-id="' + t.id + '">'
+      return '<div class="album-track-row playlist-track-row' + (libraryIndices.get(t.id) === currentIndex ? ' active' : '') + '" data-track-id="' + t.id + '">'
         + '<button class="playlist-track-drag-handle" type="button" title="Drag to reorder" aria-label="Drag to reorder">☷</button>'
         + '<span class="playlist-track-cover" aria-hidden="true">' + trackArt + '</span>'
         + '<span class="album-track-num">' + playlistTrackNumbers.get(t.id) + '</span>'
@@ -1283,7 +1284,6 @@
         if (albumOrder) return albumOrder;
         return (left.trackNum || Number.MAX_SAFE_INTEGER) - (right.trackNum || Number.MAX_SAFE_INTEGER) || collator.compare(left.title || '', right.title || '');
       });
-      activePlaylist.sortByAlbumArtist = true;
       await dbPutPlaylist(activePlaylist);
       queueIds = activePlaylist.trackIds.slice();
       if (activeQueueIds) activeQueueIds = activePlaylist.trackIds.slice();
@@ -1307,8 +1307,6 @@
       const handle = row.querySelector('.playlist-track-drag-handle');
       handle?.addEventListener('click', event => event.stopPropagation());
       if (handle) setupReorderHandle(handle, row, playlistTrackTable, 'table', Number(row.dataset.trackId), activePlaylist);
-      row.draggable = true;
-      row.addEventListener('dragstart', event => { event.dataTransfer.setData('text/plain', String(row.dataset.trackId)); event.dataTransfer.effectAllowed = 'copy'; });
       row.querySelector('.album-track-more')?.addEventListener('click', event => { event.stopPropagation(); openTrackActions(Number(row.dataset.trackId), event.currentTarget); });
       row.querySelectorAll('.metadata-link').forEach(link => link.addEventListener('click', event => {
         event.stopPropagation();
@@ -1366,7 +1364,6 @@
   }
 
   // ---------- Lyrics ----------
-  const lyricsToggleBtn = document.getElementById('lyricsToggleBtn');
   const lyricsPanel = document.getElementById('lyricsPanel');
   const lyricsPanelLines = document.getElementById('lyricsPanelLines');
   const lyricsPageBtn = document.getElementById('playerLyricsBtn');
@@ -1603,13 +1600,11 @@ const titleVariants = [...new Set([
 
   function updateLyricsToggleVisibility(){
     const track = currentIndex !== -1 ? playlist[currentIndex] : null;
-    lyricsToggleBtn.style.display = track ? 'inline-block' : 'none';
     lyricsPageBtn.disabled = !track;
     if (!track){
       closeLyricsPage();
       lyricsPanelOpen = false;
       lyricsPanel.classList.remove('open');
-      lyricsToggleBtn.classList.remove('active');
     }
   }
 
@@ -1623,7 +1618,6 @@ const titleVariants = [...new Set([
 
     lyricsPanelOpen = open;
     lyricsPanel.classList.toggle('open', open);
-    lyricsToggleBtn.classList.toggle('active', open);
     if (open) renderLyricsPanel();
   }
 
@@ -1705,13 +1699,6 @@ const titleVariants = [...new Set([
     else mediaEl.currentTime = time;
     updateLyricsHighlight(time);
   }
-
-  lyricsToggleBtn.addEventListener('click', () => {
-    lyricsPanelOpen = !lyricsPanelOpen;
-    lyricsPanel.classList.toggle('open', lyricsPanelOpen);
-    lyricsToggleBtn.classList.toggle('active', lyricsPanelOpen);
-    if (lyricsPanelOpen) renderLyricsPanel();
-  });
 
   // ---------- Lyrics editor modal ----------
   function openLyricsEditor(trackId){
@@ -1891,7 +1878,7 @@ const titleVariants = [...new Set([
         }
       }
 
-      function onUp(){
+      async function onUp(){
         try{ handle.releasePointerCapture(pointerId); }catch(err){}
         handle.removeEventListener('pointermove', onMove);
         handle.removeEventListener('pointerup', onUp);
@@ -1913,8 +1900,7 @@ const titleVariants = [...new Set([
               let insertAt = toIdx;
               if ((mode === 'list' || mode === 'table') && currentPos === 'bottom') insertAt = toIdx + 1;
               pl.trackIds.splice(insertAt, 0, trackId);
-              pl.sortByAlbumArtist = false;
-              dbPutPlaylist(pl);
+              await dbPutPlaylist(pl);
               if (currentView.type === 'playlist' && currentView.id === pl.id){
                 queueIds = pl.trackIds.slice();
                 activeQueueIds = pl.trackIds.slice();
@@ -2025,50 +2011,8 @@ const titleVariants = [...new Set([
   // ---------- Smart features ----------
   function openStats(){
     if (typeof window.openSleeveStatistics === 'function') window.openSleeveStatistics();
-    else { renderStats(); openDrawer(); document.getElementById('settingsStatsSection')?.scrollIntoView({ block:'start' }); }
   }
   document.getElementById('navStats')?.addEventListener('click', openStats);
-  function closeStats(){document.getElementById('statsOverlay').classList.remove('open');}
-  document.getElementById('statsClose')?.addEventListener('click',closeStats);
-  document.getElementById('statsOverlay').addEventListener('click',e=>{if(e.target.id==='statsOverlay')closeStats();});
-  function renderStats(){
-    const tracks=playlist.filter(t=>t.kind!=='video'), artists=new Set(tracks.map(t=>t.artist||'Unknown Artist')), albums=new Set(tracks.map(t=>t.album||'Unknown Album'));
-    const totalPlays=tracks.reduce((n,t)=>n+(t.playCount||0),0), totalDuration=tracks.reduce((n,t)=>n+(Number(t.duration)||0),0);
-    const fmt=s=>{const h=Math.floor(s/3600),m=Math.floor((s%3600)/60);return h?`${h}h ${m}m`:`${m}m`};
-    document.getElementById('statsGrid').innerHTML=[['Songs',tracks.length],['Artists',artists.size],['Albums',albums.size],['Total plays',totalPlays],['Known runtime',fmt(totalDuration)]].map(x=>`<div class="stat-card"><div class="stat-label">${x[0]}</div><div class="stat-value">${x[1]}</div></div>`).join('');
-    const topPlayed=sortedByPlayed(tracks).filter(t=>(t.playCount||0)>0).slice(0,8), topArtists=[...artists].map(a=>({a,n:tracks.filter(t=>(t.artist||'Unknown Artist')===a).reduce((x,t)=>x+(t.playCount||0),0)})).sort((a,b)=>b.n-a.n).slice(0,8);
-    const tasteProfile = window.SleeveTasteAnalysis ? window.SleeveTasteAnalysis.analyze(tracks) : null;
-    const tasteProfileHtml = tasteProfile ? renderTasteProfileSections(tasteProfile) : '';
-    document.getElementById('statsLists').innerHTML=`<div><h4>Most played songs</h4>${topPlayed.length?topPlayed.map(t=>`<div class="stats-list-row"><span>${escapeHtml(t.title)}</span><span>${t.playCount||0}</span></div>`).join(''):'<div class="stats-list-row"><span>Play something to build history.</span><span>—</span></div>'}</div><div><h4>Most played artists</h4>${topArtists.length?topArtists.map(x=>`<div class="stats-list-row"><span>${escapeHtml(x.a)}</span><span>${x.n}</span></div>`).join(''):'<div class="stats-list-row"><span>No play history yet.</span><span>—</span></div>'}</div>` + tasteProfileHtml;
-    const settingsStatsGrid = document.getElementById('settingsStatsGrid');
-    const settingsStatsLists = document.getElementById('settingsStatsLists');
-    if (settingsStatsGrid) settingsStatsGrid.innerHTML = document.getElementById('statsGrid').innerHTML;
-    if (settingsStatsLists) {
-      const historySection = (title, list, value, empty) => `<div><h4>${title}</h4>${list.length ? list.slice(0, 8).map(t => `<div class="stats-list-row"><span>${escapeHtml(t.title)}</span><span>${value(t)}</span></div>`).join('') : `<div class="stats-list-row"><span>${empty}</span><span>—</span></div>`}</div>`;
-      settingsStatsLists.innerHTML =
-        historySection('Recently played', sortedByRecent(tracks.filter(t => t.lastPlayedAt)), t => formatRelativeTime(t.lastPlayedAt), 'Nothing has been played yet.') +
-        historySection('Most played', sortedByPlayed(tracks.filter(t => (t.playCount || 0) > 0)), t => `${t.playCount || 0} plays`, 'Nothing has been played yet.') +
-        historySection('Never played', tracks.filter(t => (t.playCount || 0) === 0).sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0)), () => 'never', 'Every song has been played.') +
-        historySection('Recently added', sortedByAdded(tracks), t => formatRelativeTime(t.addedAt), 'No songs have been added yet.') + tasteProfileHtml;
-    }
-  }
-
-  function renderTasteProfileSections(profile){
-    const basis = profile.rankingBasis === 'plays' ? 'Ranked by total plays' : 'No play history yet — ranked by number of tracks';
-    const rows = (items) => items.length
-      ? items.map(item => '<div class="stats-list-row"><span>' + escapeHtml(item.name) + '</span><span>' + item.sharePercent + '% · ' + item.trackCount + ' tracks</span></div>').join('')
-      : '<div class="stats-list-row"><span>No tagged data available.</span><span>—</span></div>';
-    const coverage = profile.metadataCoverage;
-    return '<div class="taste-profile-stats"><h4>Music taste profile</h4>' +
-      '<div class="stats-list-row"><span>' + basis + '</span><span>' + profile.totalPlays + ' plays</span></div>' +
-      '<h4>Top genres</h4>' + rows(profile.genres) +
-      '<h4>Top artists</h4>' + rows(profile.artists) +
-      '<h4>Library signals</h4>' +
-      '<div class="stats-list-row"><span>Genre tags</span><span>' + coverage.genreTaggedTrackCount + '/' + profile.trackCount + ' · ' + coverage.genrePercent + '%</span></div>' +
-      '<div class="stats-list-row"><span>Artist tags</span><span>' + coverage.artistTaggedTrackCount + '/' + profile.trackCount + ' · ' + coverage.artistPercent + '%</span></div>' +
-      '<div class="stats-list-row"><span>Played in last ' + profile.recentWindowDays + ' days</span><span>' + profile.recentlyPlayedTrackCount + ' tracks</span></div>' +
-      '<p class="stats-profile-note">Calculated from your current library. Recent activity counts tracks by their last-played date; Sleeve does not yet store a complete per-play history.</p></div>';
-  }
 
   // ---------- Equalizer ----------
   // Evenly log-spaced frequency bands — the standard consumer graphic-EQ
