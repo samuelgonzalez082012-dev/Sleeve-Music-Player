@@ -39,7 +39,7 @@ assert.match(playlistRows, /setupReorderHandle\(handle, row, playlistTrackTable/
 // 3. Settings is rendered as a page, not opened with the drawer transition.
 assert.match(settings, /document\.body\.classList\.add\('settings-page-active'\)/);
 assert.doesNotMatch(settings, /customizeDrawer\.classList\.add\('open'\)/);
-assert.match(presetCss, /settings-page-active #customizeDrawer[\s\S]*?transform: none !important/);
+assert.match(presetCss, /body\.settings-page-active \.main-content > #customizeDrawer[\s\S]*?transform: none !important/);
 
 // 4. The player lyrics page hides all Home/search siblings and has no Home-banner toggle.
 assert.doesNotMatch(html, /lyricsToggleBtn/);
