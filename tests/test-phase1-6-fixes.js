@@ -26,6 +26,7 @@ assert.match(views, /queueContextIds/);
 assert.match(library, /tx\.oncomplete = resolve/);
 assert.match(tracks, /await dbPutPlaylist\(activePlaylist\)/);
 assert.doesNotMatch(tracks, /sortByAlbumArtist|playlist-track-group-label/);
+assert.doesNotMatch(read('js/renderer/playlists.js'), /function getEffectiveQueueIds/);
 assert.doesNotMatch(mainCss, /playlist-track-group-label/);
 assert.match(mainCss, /\.album-track-table\{\s*position:relative/);
 const playlistRows = tracks.slice(
