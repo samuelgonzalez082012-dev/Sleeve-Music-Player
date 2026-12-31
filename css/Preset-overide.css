@@ -67,18 +67,7 @@ body .main-content.lyrics-page-open {
     padding: 8px 0 16px;
 }
 
-body .main-content.lyrics-page-open > #dupeBanner,
-body .main-content.lyrics-page-open > #greeting,
-body .main-content.lyrics-page-open > #subhead,
-body .main-content.lyrics-page-open > #viewBackBtn,
-body .main-content.lyrics-page-open > #stagePanel,
-body .main-content.lyrics-page-open > #browseSwitch,
-body .main-content.lyrics-page-open > #albumDetail,
-body .main-content.lyrics-page-open > #amazonHomeWrap,
-body .main-content.lyrics-page-open > #artistRadioHome,
-body .main-content.lyrics-page-open > #cardGrid,
-body .main-content.lyrics-page-open > #paginationControls,
-body .main-content.lyrics-page-open > #stagePanel {
+body .main-content.lyrics-page-open > :not(#lyricsPanel) {
     display: none !important;
 }
 
@@ -1978,7 +1967,7 @@ body.settings-page-active .main-content {
   overflow-y: auto !important;
   padding: 18px 28px 42px;
 }
-body.settings-page-active .main-content > *:not(#customizeDrawer):not(#stagePanel) {
+body.settings-page-active .main-content > *:not(#customizeDrawer) {
   display: none !important;
 }
 body.settings-page-active .main-content > #customizeDrawer {
