@@ -793,13 +793,6 @@
   const navCustomize = document.getElementById('navCustomize');
   const mainNav = document.querySelector('.sidebar .nav');
   const topPageNav = document.getElementById('topPageNav');
-  const topPageNavItems = [
-    document.getElementById('navHome'),
-    document.getElementById('navArtists'),
-    document.getElementById('navBrowse'),
-    document.getElementById('navStats'),
-    document.getElementById('navHistory')
-  ];
   const spotifyLibrarySidebar = document.querySelector('.sidebar');
   document.querySelectorAll('.spotify-library-filter').forEach(button => {
     button.addEventListener('click', () => {
