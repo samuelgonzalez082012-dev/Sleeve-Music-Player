@@ -1191,18 +1191,11 @@
     const visibleTrackMarkup = visibleTracks.map((t, index) => {
       const artist = (t.artist || '').trim() || 'Unknown Artist';
       const album = (t.album || '').trim() || 'Unknown Album';
-      const previous = index > 0 ? visibleTracks[index - 1] : null;
-      const previousArtist = previous ? ((previous.artist || '').trim() || 'Unknown Artist') : null;
-      const previousAlbum = previous ? ((previous.album || '').trim() || 'Unknown Album') : null;
-      const groupLabels = activePlaylist.sortByAlbumArtist
-        ? (artist !== previousArtist ? '<div class="playlist-track-group-label artist">' + escapeHtml(artist) + '</div>' : '')
-          + (artist !== previousArtist || album !== previousAlbum ? '<div class="playlist-track-group-label album">' + escapeHtml(album) + '</div>' : '')
-        : '';
       const albumArt = albumThumbs.get(albumKey(artist, album));
       const trackArt = t.thumbUrl
         ? (t.thumbKind === 'video' ? '<video src="' + escapeHtml(t.thumbUrl) + '" muted loop autoplay playsinline preload="metadata"></video>' : '<img src="' + escapeHtml(t.thumbUrl) + '" loading="lazy" decoding="async" alt="">')
         : (albumArt ? albumArtMarkup(albumArt, t.title) : iconFor(t.kind));
-      return groupLabels + '<div class="album-track-row playlist-track-row' + (libraryIndices.get(t.id) === currentIndex ? ' active' : '') + '" data-track-id="' + t.id + '">'
+      return '<div class="album-track-row playlist-track-row' + (libraryIndices.get(t.id) === currentIndex ? ' active' : '') + '" data-track-id="' + t.id + '">'
         + '<button class="playlist-track-drag-handle" type="button" title="Drag to reorder" aria-label="Drag to reorder">☷</button>'
         + '<span class="playlist-track-cover" aria-hidden="true">' + trackArt + '</span>'
         + '<span class="album-track-num">' + playlistTrackNumbers.get(t.id) + '</span>'
@@ -1283,7 +1276,6 @@
         if (albumOrder) return albumOrder;
         return (left.trackNum || Number.MAX_SAFE_INTEGER) - (right.trackNum || Number.MAX_SAFE_INTEGER) || collator.compare(left.title || '', right.title || '');
       });
-      activePlaylist.sortByAlbumArtist = true;
       await dbPutPlaylist(activePlaylist);
       queueIds = activePlaylist.trackIds.slice();
       if (activeQueueIds) activeQueueIds = activePlaylist.trackIds.slice();
@@ -1307,8 +1299,6 @@
       const handle = row.querySelector('.playlist-track-drag-handle');
       handle?.addEventListener('click', event => event.stopPropagation());
       if (handle) setupReorderHandle(handle, row, playlistTrackTable, 'table', Number(row.dataset.trackId), activePlaylist);
-      row.draggable = true;
-      row.addEventListener('dragstart', event => { event.dataTransfer.setData('text/plain', String(row.dataset.trackId)); event.dataTransfer.effectAllowed = 'copy'; });
       row.querySelector('.album-track-more')?.addEventListener('click', event => { event.stopPropagation(); openTrackActions(Number(row.dataset.trackId), event.currentTarget); });
       row.querySelectorAll('.metadata-link').forEach(link => link.addEventListener('click', event => {
         event.stopPropagation();
@@ -1366,7 +1356,6 @@
   }
 
   // ---------- Lyrics ----------
-  const lyricsToggleBtn = document.getElementById('lyricsToggleBtn');
   const lyricsPanel = document.getElementById('lyricsPanel');
   const lyricsPanelLines = document.getElementById('lyricsPanelLines');
   const lyricsPageBtn = document.getElementById('playerLyricsBtn');
@@ -1603,13 +1592,11 @@ const titleVariants = [...new Set([
 
   function updateLyricsToggleVisibility(){
     const track = currentIndex !== -1 ? playlist[currentIndex] : null;
-    lyricsToggleBtn.style.display = track ? 'inline-block' : 'none';
     lyricsPageBtn.disabled = !track;
     if (!track){
       closeLyricsPage();
       lyricsPanelOpen = false;
       lyricsPanel.classList.remove('open');
-      lyricsToggleBtn.classList.remove('active');
     }
   }
 
@@ -1623,7 +1610,6 @@ const titleVariants = [...new Set([
 
     lyricsPanelOpen = open;
     lyricsPanel.classList.toggle('open', open);
-    lyricsToggleBtn.classList.toggle('active', open);
     if (open) renderLyricsPanel();
   }
 
@@ -1705,13 +1691,6 @@ const titleVariants = [...new Set([
     else mediaEl.currentTime = time;
     updateLyricsHighlight(time);
   }
-
-  lyricsToggleBtn.addEventListener('click', () => {
-    lyricsPanelOpen = !lyricsPanelOpen;
-    lyricsPanel.classList.toggle('open', lyricsPanelOpen);
-    lyricsToggleBtn.classList.toggle('active', lyricsPanelOpen);
-    if (lyricsPanelOpen) renderLyricsPanel();
-  });
 
   // ---------- Lyrics editor modal ----------
   function openLyricsEditor(trackId){
