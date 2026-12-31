@@ -15,6 +15,11 @@ const mainCss = read('css/Main.css');
 const presetCss = read('css/Preset-overide.css');
 const findMusic = read('js/renderer/find-music.js');
 const findMusicCss = read('css/find-music.css');
+const playlists = read('js/renderer/playlists.js');
+const startup = read('js/renderer/startup.js');
+const tracks = read('js/renderer/tracks.js');
+const updates = read('js/main/updates.js');
+const presetSource = presetCss;
 
 // 7. Dynamic artwork has its own settings section and Settings tab.
 assert.match(html, /class="drawer-section dynamic-artwork-settings-section"/);
@@ -57,6 +62,12 @@ const sourceBundle = html + '\n' + settings + '\n' + views + '\n' + mainCss + '\
 assert.doesNotMatch(sourceBundle, /library-sort-control|librarySortSelect|settingsStatsSection|statsOverlay|topPageNavItems|profileRadioCover|profileRadioSimilar|partialAlbumsForRange/);
 assert.doesNotMatch(findMusic, /const escapeHtml/);
 assert.doesNotMatch(findMusicCss, /fm-spotify-card|fm-quick-download-card/);
+assert.doesNotMatch(playlists, /renderSmartHome|smartHomeWrap|formatRelativeTime/);
+assert.doesNotMatch(settings, /smartRecentlyAdded|smartRecentlyPlayed|smartMostPlayed|smartNeverPlayed|smartCollapsed|topPageNavItems/);
+assert.doesNotMatch(startup, /writeMiniState|playAllStems|pauseAllStems/);
+assert.doesNotMatch(tracks, /function deleteTrack\(/);
+assert.doesNotMatch(updates, /APP_SHELL_RESOURCES/);
+assert.doesNotMatch(presetSource, /\.(side-panel|settings-panel|settings-modal|library-panel|primary-btn|play-button|accent-text|sidebar-item|nav-link|secondary-text|text-muted|hairlines-off)(?![A-Za-z0-9_-])/);
 for (const retiredClass of ['track-delete-btn','track-meta-btn','track-add-btn','track-lyrics-btn','track-rename-btn','dupe-row','card-select-check','artist-radio-feature']) {
   assert.doesNotMatch(mainCss, new RegExp('\\.' + retiredClass + '(?![A-Za-z0-9_-])'));
 }
