@@ -1869,29 +1869,6 @@ body.preset-amazonMusic .sidebar-item.active {
     background: color-mix(in srgb, var(--accent-blue-bright) 14%, transparent);
 }
 
-/* ============================================================
-   SHARED PRESET POLISH
-   ============================================================ */
-
-body.preset-spotify .track-delete-btn,
-body.preset-amazonMusic .track-delete-btn {
-    border-color: rgba(255, 255, 255, 0.10);
-}
-
-
-body.preset-spotify .track-delete-btn:hover {
-    background: #1ed760;
-    border-color: #1ed760;
-    color: #000000;
-}
-
-
-body.preset-amazonMusic .track-delete-btn:hover {
-    background: #00a8e1;
-    border-color: #00a8e1;
-    color: #ffffff;
-}
-
 
 /* Keep images/artwork from being altered by presets */
 
