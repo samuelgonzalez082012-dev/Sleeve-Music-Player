@@ -263,8 +263,7 @@ body.preset-spotify .play-btn:hover{
 
 body.preset-spotify .accent,
 body.preset-spotify .active,
-body.preset-spotify .selected,
-body.preset-spotify .progress-fill {
+body.preset-spotify .selected{
     --accent-color: #1ed760;
 }
 
@@ -1557,8 +1556,7 @@ body.preset-amazonMusic .play-btn:hover{
 
 body.preset-amazonMusic .accent,
 body.preset-amazonMusic .active,
-body.preset-amazonMusic .selected,
-body.preset-amazonMusic .progress-fill {
+body.preset-amazonMusic .selected{
     --accent-color: #00a8e1;
 }
 
@@ -1686,11 +1684,9 @@ body.preset-amazonMusic input[type="range"] {
 body.preset-spotify .accent,
 body.preset-spotify .active,
 body.preset-spotify .selected,
-body.preset-spotify .progress-fill,
 body.preset-amazonMusic .accent,
 body.preset-amazonMusic .active,
-body.preset-amazonMusic .selected,
-body.preset-amazonMusic .progress-fill {
+body.preset-amazonMusic .selected{
     --accent-color: var(--accent-blue-bright);
 }
 
