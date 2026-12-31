@@ -39,10 +39,18 @@
     if (stopLibraryFolderWatchBtn) stopLibraryFolderWatchBtn.hidden = !watching;
   }
   watchLibraryFolderBtn?.addEventListener('click', async () => {
+    const chooseFolder = window.electronAPI?.libraryFolderWatchChoose;
+    if (typeof chooseFolder !== 'function') {
+      alert('Folder watching is unavailable in this Sleeve build. Restart the app after updating it.');
+      return;
+    }
     try {
-      const status = await window.electronAPI?.libraryFolderWatchChoose?.();
-      if (status && !status.cancelled) renderLibraryFolderWatchStatus(status);
-    } catch (error) { alert('Sleeve could not watch that folder: ' + (error.message || error)); }
+      const status = await chooseFolder();
+      if (!status) throw new Error('The folder picker did not return a result.');
+      if (!status.cancelled) renderLibraryFolderWatchStatus(status);
+    } catch (error) {
+      alert('Sleeve could not watch that folder: ' + (error.message || error));
+    }
   });
   stopLibraryFolderWatchBtn?.addEventListener('click', async () => {
     try { renderLibraryFolderWatchStatus(await window.electronAPI?.libraryFolderWatchStop?.()); }
