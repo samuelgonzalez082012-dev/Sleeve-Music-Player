@@ -2057,3 +2057,101 @@ body.preset-spotify.no-hairlines:not(.high-contrast) .sidebar{border-color:trans
     display: flex !important;
   }
 }
+
+
+/* Immersive lyrics — the lyrics become the entire Sleeve window. */
+body.lyrics-immersive-mode .lyrics-panel.open{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:9999 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  width:100vw !important;
+  height:100vh !important;
+  max-height:none !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:var(--bg-base) !important;
+}
+body.lyrics-immersive-mode .lyrics-page-header{
+  position:relative;
+  flex:0 0 auto;
+  width:100%;
+  box-sizing:border-box;
+  padding:clamp(34px,7vh,76px) 80px 18px !important;
+  text-align:center;
+}
+body.lyrics-immersive-mode .lyrics-page-header h2{
+  margin:0 0 6px;
+  font-size:clamp(25px,3.2vw,42px);
+}
+body.lyrics-immersive-mode .lyrics-page-header #lyricsPageArtist{
+  color:var(--text-dim);
+  font-size:clamp(13px,1.3vw,17px);
+}
+.lyrics-immersive-exit{
+  position:absolute;
+  top:18px;
+  right:22px;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:36px;
+  padding:7px 12px;
+  border:1px solid var(--line-bright);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--bg-elevated) 82%,transparent);
+  color:var(--text-dim);
+  font:inherit;
+  font-size:12px;
+  cursor:pointer;
+  transition:background .18s ease,color .18s ease,border-color .18s ease;
+}
+.lyrics-immersive-exit:hover{
+  color:var(--text);
+  border-color:var(--accent-blue-bright);
+  background:var(--bg-elevated);
+}
+.lyrics-immersive-exit svg{width:15px;height:15px;transform:rotate(180deg);}
+body.lyrics-immersive-mode .lyrics-panel-lines{
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+  max-height:none !important;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(12px,2.2vh,24px);
+  padding:18px clamp(24px,10vw,160px) clamp(36px,7vh,80px);
+  overflow-y:auto;
+  text-align:center;
+  scrollbar-width:thin;
+}
+body.lyrics-immersive-mode .lyrics-line{
+  width:100%;
+  max-width:1100px;
+  font-size:clamp(22px,3.2vw,46px);
+  line-height:1.38;
+  opacity:.48;
+  text-wrap:balance;
+}
+body.lyrics-immersive-mode .lyrics-line.active{
+  opacity:1;
+  font-weight:650;
+}
+body.lyrics-immersive-mode .lyrics-empty{
+  font-size:clamp(15px,1.6vw,20px);
+  padding:24px;
+}
+@media(max-width:600px){
+  body.lyrics-immersive-mode .lyrics-page-header{padding:62px 22px 14px !important;}
+  .lyrics-immersive-exit{top:12px;right:12px;}
+  body.lyrics-immersive-mode .lyrics-panel-lines{padding:14px 22px 34px;}
+}
