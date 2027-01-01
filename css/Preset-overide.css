@@ -2045,3 +2045,12 @@ body.preset-spotify.no-hairlines:not(.high-contrast) .card,
 body.preset-spotify.no-hairlines:not(.high-contrast) .artist-card,
 body.preset-spotify.no-hairlines:not(.high-contrast) .track-card,
 body.preset-spotify.no-hairlines:not(.high-contrast) .sidebar{border-color:transparent!important}
+
+/* Keep Spotify's fixed right-hand Now Playing panel visible while Settings
+   replaces the central page content. The class is only present when the
+   stage is enabled, so a user-closed panel remains closed. */
+@media (min-width: 1180px) {
+  body.settings-page-active.preset-spotify.spotify-now-playing .main-content > #stagePanel {
+    display: flex !important;
+  }
+}
