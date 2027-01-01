@@ -1,7 +1,7 @@
 
 
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, ipcMain, shell, dialog, Menu } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu, screen } = require('electron')
 const path = require('node:path')
 const http = require('node:http')
 const { spawn } = require('node:child_process')
@@ -694,10 +694,17 @@ function registerSleeveWindowMenu() {
 }
 
 function createWindow () {
+  // Start with a larger, comfortable window while staying within the
+  // primary display's usable area on smaller laptop screens.
+  const { width: workAreaWidth, height: workAreaHeight } = screen.getPrimaryDisplay().workAreaSize;
+  const initialWidth = Math.min(1440, Math.round(workAreaWidth * 0.9));
+  const initialHeight = Math.min(900, Math.round(workAreaHeight * 0.9));
+
   // Create the browser window.
   mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 800,
+    width: initialWidth,
+    height: initialHeight,
+    center: true,
     // Sleeve renders its own theme-aware title bar and window controls.
     frame: false,
     // Never allow Electron to expose its fallback native menu bar.
