@@ -9,6 +9,7 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron')
 
 contextBridge.exposeInMainWorld('electronAPI', {
+  runWindowMenuAction: (action) => ipcRenderer.invoke('window:menu-action', action),
   // Resource updates expose a narrow check/status API; no arbitrary paths or URLs reach the renderer.
   listRepositoryFiles: () => ipcRenderer.invoke('resources:repository-files'),
   inspectRepositoryFile: (relativePath) => ipcRenderer.invoke('resources:inspect-repository-file', relativePath),
