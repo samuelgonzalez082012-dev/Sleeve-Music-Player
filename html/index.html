@@ -12,6 +12,50 @@
   <link rel="stylesheet" href="../css/theme-studio.css">
 </head>
 <body>
+  <nav class="sleeve-menu-bar" id="sleeveMenuBar" aria-label="Application menu">
+    <div class="sleeve-menu-brand" aria-hidden="true">SLEEVE</div>
+    <div class="sleeve-menu-groups">
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-file">File</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-file" role="menu" hidden>
+          <button type="button" role="menuitem" data-local-action="add-media">Add media <kbd>Ctrl+O</kbd></button>
+          <button type="button" role="menuitem" data-local-action="add-folder">Add folder</button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="close">Close window</button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-edit">Edit</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-edit" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="undo">Undo <kbd>Ctrl+Z</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="redo">Redo <kbd>Ctrl+Y</kbd></button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="cut">Cut <kbd>Ctrl+X</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="copy">Copy <kbd>Ctrl+C</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="paste">Paste <kbd>Ctrl+V</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="select-all">Select all <kbd>Ctrl+A</kbd></button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-view">View</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-view" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="reload">Reload</button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="zoom-in">Zoom in <kbd>Ctrl++</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="zoom-out">Zoom out <kbd>Ctrl+-</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="zoom-reset">Reset zoom <kbd>Ctrl+0</kbd></button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-window">Window</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-window" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="minimize">Minimize</button>
+          <button type="button" role="menuitem" data-menu-action="toggle-maximize">Maximize / restore</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
 
   <div class="app">
     <aside class="sidebar">
@@ -163,8 +207,7 @@
           <div id="listeningHistoryContent" aria-live="polite"></div>
         </section>
         <div class="library-view-controls" id="libraryViewControls" style="display:none;">
-          <label class="library-sort-control" for="librarySortSelect"><span>Sort</span><select id="librarySortSelect" aria-label="Sort music"><option value="title">Title</option><option value="artist">Artist</option><option value="album">Album</option><option value="recent">Recently added</option><option value="played">Most played</option></select></label>
-          <button class="library-mode-toggle" id="libraryModeToggle" type="button" aria-pressed="false" title="Switch between flat and grouped library views"><span class="library-mode-option active" data-mode="flat">List</span><span class="library-mode-option" data-mode="grouped">Grouped</span></button>
+          <button class="library-mode-toggle" id="libraryModeToggle" type="button" aria-label="Switch between flat and grouped library views" aria-pressed="false" title="Switch between flat and grouped library views"><span class="library-mode-option active" data-mode="flat">List</span><span class="library-mode-option" data-mode="grouped">Grouped</span></button>
         </div>
         <button class="back-link" id="viewBackBtn" type="button" style="display:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -664,6 +707,11 @@
           <span>Thumbnail in now playing</span>
           <label class="switch"><input type="checkbox" id="toggleNowPlayingThumb"><span class="switch-track"></span></label>
         </div>
+      </div>
+
+      <div class="drawer-section dynamic-artwork-settings-section">
+        <div class="drawer-section-title">Dynamic artwork</div>
+        <p class="drawer-hint">Use the current track artwork as a soft background in the Now Playing area, then tune its appearance.</p>
         <div class="drawer-toggle-row">
           <span>Dynamic artwork background</span>
           <label class="switch"><input type="checkbox" id="toggleDynamicArtworkBackground" checked><span class="switch-track"></span></label>
@@ -924,6 +972,7 @@
   </div>
  
 <script src="../build/app-renderer.js"></script>
+<script src="../js/renderer/native-menu.js"></script>
 
 <div class="dupe-modal-overlay" id="dupeModalOverlay" role="dialog" aria-modal="true" aria-labelledby="dupeModalTitle" aria-hidden="true" hidden>
   <div class="dupe-modal-box">

@@ -9,24 +9,17 @@
  * - Restore saved library on start
  */
 
-  // ---------- Home library layout and sorting controls ----------
+  // ---------- Home library layout control ----------
   const libraryViewControls = document.getElementById('libraryViewControls');
-  const librarySortSelect = document.getElementById('librarySortSelect');
   const libraryModeToggle = document.getElementById('libraryModeToggle');
   function syncLibraryViewControls(){
-    if (!libraryViewControls || !librarySortSelect || !libraryModeToggle) return;
+    if (!libraryViewControls || !libraryModeToggle) return;
     const grouped = settings.homeDisplayMode === 'grouped';
-    librarySortSelect.value = settings.homeSortBy || 'title';
     libraryModeToggle.setAttribute('aria-pressed', grouped ? 'true' : 'false');
     libraryModeToggle.querySelectorAll('.library-mode-option').forEach(option => {
       option.classList.toggle('active', option.dataset.mode === (grouped ? 'grouped' : 'flat'));
     });
   }
-  librarySortSelect?.addEventListener('change', () => {
-    settings.homeSortBy = librarySortSelect.value;
-    saveSettings();
-    scheduleRender(searchInput.value);
-  });
   libraryModeToggle?.addEventListener('click', () => {
     settings.homeDisplayMode = settings.homeDisplayMode === 'grouped' ? 'flat' : 'grouped';
     saveSettings();
@@ -1120,14 +1113,6 @@ async function deleteAllDetectedDuplicateCopies(button) {
         ? window.SleeveTasteAnalysis.buildArtistRadioMix(playlist, currentView.artist, profileData.similarArtists, profileData.radioTracks, { limit: 12 })
         : profileTracks.filter(track => track.kind !== 'video').slice(0, 12).map(track => ({ kind: 'owned', source: 'artist', track }));
       const radioQueueIds = radioMix.filter(item => item.kind === 'owned').map(item => item.track.id);
-      const profileRadioLeadTrack = profileTracks.slice()
-        .sort((a, b) => (Number(b.playCount) || 0) - (Number(a.playCount) || 0))[0];
-      const profileRadioCover = profileThumb && profileThumb.url
-        ? profileThumb.url
-        : (profileRadioLeadTrack && profileRadioLeadTrack.thumbUrl ? profileRadioLeadTrack.thumbUrl : '');
-      const profileRadioSimilar = Array.isArray(profileData.similarArtists)
-        ? profileData.similarArtists.slice(0, 2).map(item => item.name).filter(Boolean).join(' · ')
-        : '';
       const profileBanner = artistThumbs.get('banner:' + currentView.artist) || null;
       const profileBannerPosition = (() => {
         try {
@@ -2915,7 +2900,6 @@ console.log("SLEEVE RENDERER LOADED");
     const topTracks=useLifetimeTotals
       ? statGroupWithLegacy(events,tracks,e=>e.title+' · '+e.artist).map(row=>({...row,title:row.name.split(' · ')[0],artist:row.name.split(' · ').slice(1).join(' · ')}))
       : statTopTracks(events);
-    const topArtist=artists[0], topAlbum=albums[0], topTrack=topTracks[0];
     const historyReady=allEvents.length>0;
     const hourBuckets=Array(24).fill(0), dayBuckets=Array(7).fill(0);
     events.forEach(e=>{hourBuckets[new Date(e.startedAt).getHours()]++;dayBuckets[new Date(e.startedAt).getDay()]++;});
@@ -2930,7 +2914,6 @@ console.log("SLEEVE RENDERER LOADED");
     const sessions=statSessions(events), averageSession=sessions.length?sessions.reduce((n,x)=>n+x.listened,0)/sessions.length:0;
     const averageTracksPerSession=sessions.length?sessions.reduce((n,x)=>n+x.events.length,0)/sessions.length:0;
     const completed=events.filter(e=>e.completed).length;
-    const partialAlbumsForRange=statGroup(events,e=>e.artist+' · '+e.album).map(row=>({name:row.name,plays:row.plays,tracks:row.tracks.size,completed:row.events.filter(e=>e.completed).length}));
     const crossovers=statGenrePairs(events), momentum=statArtistMomentum(events);
     const maxHour=Math.max(1,...hourBuckets);
     const hourChart='<div class="statistics-hour-grid">'+hourBuckets.map((n,i)=>'<button type="button" data-stat-detail="hour" data-stat-value="'+i+'" title="'+new Date(2000,0,1,i).toLocaleTimeString([], {hour:'numeric'})+': '+n+' plays"><i style="height:'+Math.max(3,n/maxHour*100)+'%"></i><span>'+i+'</span></button>').join('')+'</div>';

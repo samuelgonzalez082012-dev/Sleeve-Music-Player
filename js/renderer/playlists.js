@@ -1175,58 +1175,6 @@
     return [t.title,t.artist,t.album,t.genre,t.year,t.kind].some(v => String(v || '').toLowerCase().includes(q));
   }
 
-  function sortedByRecent(list){ return list.slice().sort((a,b)=>(b.lastPlayedAt||0)-(a.lastPlayedAt||0)); }
-  function sortedByAdded(list){ return list.slice().sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)); }
-  function sortedByPlayed(list){ return list.slice().sort((a,b)=>(b.playCount||0)-(a.playCount||0)); }
-
-  function renderSmartHome(query){
-    let wrap = document.getElementById('smartHomeWrap');
-    if (wrap) wrap.remove();
-    if (currentView.type !== 'home' || query) return;
-    const sections=[];
-    const tracks=playlist.filter(t=>t.kind!=='video');
-    const section=(title,list,statFn,label)=>{
-      if(!list.length)return;
-      const el=document.createElement('section');
-      el.className='smart-section';
-      const top=list.slice(0,6);
-      const collapsed=!!(settings.smartCollapsed && settings.smartCollapsed[label]);
-      if(collapsed) el.classList.add('collapsed');
-      const head=document.createElement('div');
-      head.className='smart-section-head';
-      const toggle=document.createElement('button');
-      toggle.type='button';
-      toggle.className='smart-section-toggle';
-      toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      toggle.innerHTML=`<span class="smart-section-chevron">▾</span><span class="smart-section-title">${title}</span>`;
-      toggle.addEventListener('click', (e)=>{
-        e.preventDefault();
-        const isCollapsed=el.classList.toggle('collapsed');
-        settings.smartCollapsed=settings.smartCollapsed || {};
-        settings.smartCollapsed[label]=isCollapsed;
-        toggle.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
-        saveSettings();
-      });
-      head.appendChild(toggle);
-      el.appendChild(head);
-      const body=document.createElement('div');
-      body.className='smart-section-body';
-      top.forEach(t=>{const row=document.createElement('div');row.className='smart-track-row';row.dataset.trackId=t.id;row.draggable=true;row.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain',String(t.id));e.dataTransfer.effectAllowed='copy';});const art=t.thumbUrl?`<img src="${t.thumbUrl}" loading="lazy" decoding="async" alt="">`:iconFor(t.kind);row.innerHTML=`<div class="smart-track-art">${art}</div><div class="smart-track-meta"><div class="smart-track-title">${escapeHtml(t.title)}</div><div class="smart-track-sub">${escapeHtml(t.artist||'Unknown Artist')} · ${escapeHtml(t.album||'Unknown Album')}</div></div><div class="smart-track-stat">${statFn(t)}</div>`;row.addEventListener('click',e=>{if(handleTrackSelectionClick(t.id,e,row))return;playTrackAt(playlist.indexOf(t),true);});body.appendChild(row);});
-      el.appendChild(body); sections.push(el);
-    };
-    if(settings.smartRecentlyAdded!==false) section('Recently Added',sortedByAdded(tracks),t=>formatRelativeTime(t.addedAt),'added');
-    if(settings.smartRecentlyPlayed!==false) section('Recently Played',sortedByRecent(tracks.filter(t=>t.lastPlayedAt)),t=>formatRelativeTime(t.lastPlayedAt),'played');
-    if(settings.smartMostPlayed) section('Most Played',sortedByPlayed(tracks.filter(t=>(t.playCount||0)>0)),t=>`${t.playCount||0} plays`,'plays');
-    if(settings.smartNeverPlayed) section('Never Played',tracks.filter(t=>(t.playCount||0)===0).sort((a,b)=>(b.addedAt||0)-(a.addedAt||0)),()=> 'new','never');
-    if(!sections.length)return;
-    wrap=document.createElement('div');wrap.id='smartHomeWrap';wrap.className='smart-home-wrap';sections.forEach(x=>wrap.appendChild(x));
-    cardGrid.parentElement.insertBefore(wrap,cardGrid);
-  }
-  function formatRelativeTime(ts){
-    if(!ts)return '—'; const d=Math.max(0,Date.now()-ts),m=Math.floor(d/60000),h=Math.floor(m/60),day=Math.floor(h/24);
-    if(m<1)return 'just now'; if(m<60)return `${m}m ago`; if(h<24)return `${h}h ago`; if(day<30)return `${day}d ago`; return new Date(ts).toLocaleDateString();
-  }
-
   // ---------- Amazon Music preset home ----------
   let amazonHomeFilter = null;
   let amazonMusicPage = 1;

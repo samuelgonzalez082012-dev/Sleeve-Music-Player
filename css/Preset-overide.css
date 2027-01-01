@@ -189,11 +189,7 @@ body.preset-spotify {
 /* Major application surfaces */
 
 body.preset-spotify .sidebar,
-body.preset-spotify .side-panel,
-body.preset-spotify .settings-panel,
-body.preset-spotify .settings-modal,
-body.preset-spotify .modal,
-body.preset-spotify .library-panel {
+body.preset-spotify .modal{
     background: #181818;
     border-color: rgba(255, 255, 255, 0.06);
 }
@@ -202,9 +198,7 @@ body.preset-spotify .library-panel {
 /* Cards */
 
 body.preset-spotify .card,
-body.preset-spotify .album-card,
 body.preset-spotify .artist-card,
-body.preset-spotify .playlist-card,
 body.preset-spotify .track-card {
     background: #181818;
     border-color: rgba(255, 255, 255, 0.045);
@@ -213,9 +207,7 @@ body.preset-spotify .track-card {
 
 
 body.preset-spotify .card:hover,
-body.preset-spotify .album-card:hover,
 body.preset-spotify .artist-card:hover,
-body.preset-spotify .playlist-card:hover,
 body.preset-spotify .track-card:hover {
     background: #282828;
 }
@@ -253,9 +245,7 @@ body.preset-spotify button:hover {
 /* Primary buttons */
 
 body.preset-spotify .primary,
-body.preset-spotify .primary-btn,
-body.preset-spotify .play-btn,
-body.preset-spotify .play-button {
+body.preset-spotify .play-btn{
     background: #1ed760;
     color: #000000;
     border-color: #1ed760;
@@ -263,9 +253,7 @@ body.preset-spotify .play-button {
 
 
 body.preset-spotify .primary:hover,
-body.preset-spotify .primary-btn:hover,
-body.preset-spotify .play-btn:hover,
-body.preset-spotify .play-button:hover {
+body.preset-spotify .play-btn:hover{
     background: #1fdf64;
     color: #000000;
 }
@@ -275,8 +263,7 @@ body.preset-spotify .play-button:hover {
 
 body.preset-spotify .accent,
 body.preset-spotify .active,
-body.preset-spotify .selected,
-body.preset-spotify .progress-fill {
+body.preset-spotify .selected{
     --accent-color: #1ed760;
 }
 
@@ -290,17 +277,14 @@ body.preset-spotify input[type="range"] {
 
 /* Links / highlighted text */
 
-body.preset-spotify a:hover,
-body.preset-spotify .accent-text {
+body.preset-spotify a:hover{
     color: #1ed760;
 }
 
 
 /* Navigation */
 
-body.preset-spotify .nav-item.active,
-body.preset-spotify .sidebar-item.active,
-body.preset-spotify .nav-link.active {
+body.preset-spotify .nav-item.active{
     color: #ffffff;
     background: rgba(255, 255, 255, 0.10);
 }
@@ -317,9 +301,7 @@ body.preset-spotify h3 {
 
 /* Muted text */
 
-body.preset-spotify .muted,
-body.preset-spotify .secondary-text,
-body.preset-spotify .text-muted {
+body.preset-spotify .muted{
     color: #b3b3b3;
 }
 
@@ -1500,11 +1482,7 @@ body.preset-amazonMusic .amazon-home-section .empty-shelf {
 /* Major application surfaces */
 
 body.preset-amazonMusic .sidebar,
-body.preset-amazonMusic .side-panel,
-body.preset-amazonMusic .settings-panel,
-body.preset-amazonMusic .settings-modal,
-body.preset-amazonMusic .modal,
-body.preset-amazonMusic .library-panel {
+body.preset-amazonMusic .modal{
     background: #16232d;
     border-color: rgba(255, 255, 255, 0.075);
 }
@@ -1513,9 +1491,7 @@ body.preset-amazonMusic .library-panel {
 /* Cards */
 
 body.preset-amazonMusic .card,
-body.preset-amazonMusic .album-card,
 body.preset-amazonMusic .artist-card,
-body.preset-amazonMusic .playlist-card,
 body.preset-amazonMusic .track-card {
     background: #182732;
     border-color: rgba(255, 255, 255, 0.055);
@@ -1524,9 +1500,7 @@ body.preset-amazonMusic .track-card {
 
 
 body.preset-amazonMusic .card:hover,
-body.preset-amazonMusic .album-card:hover,
 body.preset-amazonMusic .artist-card:hover,
-body.preset-amazonMusic .playlist-card:hover,
 body.preset-amazonMusic .track-card:hover {
     background: #20333f;
 }
@@ -1564,9 +1538,7 @@ body.preset-amazonMusic button:hover {
 /* Primary buttons */
 
 body.preset-amazonMusic .primary,
-body.preset-amazonMusic .primary-btn,
-body.preset-amazonMusic .play-btn,
-body.preset-amazonMusic .play-button {
+body.preset-amazonMusic .play-btn{
     background: #00a8e1;
     color: #ffffff;
     border-color: #00a8e1;
@@ -1574,9 +1546,7 @@ body.preset-amazonMusic .play-button {
 
 
 body.preset-amazonMusic .primary:hover,
-body.preset-amazonMusic .primary-btn:hover,
-body.preset-amazonMusic .play-btn:hover,
-body.preset-amazonMusic .play-button:hover {
+body.preset-amazonMusic .play-btn:hover{
     background: #12b8ed;
     color: #ffffff;
 }
@@ -1586,8 +1556,7 @@ body.preset-amazonMusic .play-button:hover {
 
 body.preset-amazonMusic .accent,
 body.preset-amazonMusic .active,
-body.preset-amazonMusic .selected,
-body.preset-amazonMusic .progress-fill {
+body.preset-amazonMusic .selected{
     --accent-color: #00a8e1;
 }
 
@@ -1601,17 +1570,14 @@ body.preset-amazonMusic input[type="range"] {
 
 /* Links / highlighted text */
 
-body.preset-amazonMusic a:hover,
-body.preset-amazonMusic .accent-text {
+body.preset-amazonMusic a:hover{
     color: #00a8e1;
 }
 
 
 /* Navigation */
 
-body.preset-amazonMusic .nav-item.active,
-body.preset-amazonMusic .sidebar-item.active,
-body.preset-amazonMusic .nav-link.active {
+body.preset-amazonMusic .nav-item.active{
     color: #ffffff;
     background: rgba(0, 168, 225, 0.12);
 }
@@ -1628,9 +1594,7 @@ body.preset-amazonMusic h3 {
 
 /* Muted text */
 
-body.preset-amazonMusic .muted,
-body.preset-amazonMusic .secondary-text,
-body.preset-amazonMusic .text-muted {
+body.preset-amazonMusic .muted{
     color: #aebbc3;
 }
 
@@ -1651,39 +1615,27 @@ body.preset-amazonMusic {
 body.preset-spotify .sidebar,
 body.preset-spotify .main,
 body.preset-spotify .main-topbar,
-body.preset-spotify .library-panel,
-body.preset-spotify .side-panel,
 body.preset-amazonMusic .sidebar,
 body.preset-amazonMusic .main,
-body.preset-amazonMusic .main-topbar,
-body.preset-amazonMusic .library-panel,
-body.preset-amazonMusic .side-panel {
+body.preset-amazonMusic .main-topbar{
     background: var(--bg);
 }
 
 body.preset-spotify .card,
-body.preset-spotify .album-card,
 body.preset-spotify .artist-card,
-body.preset-spotify .playlist-card,
 body.preset-spotify .track-card,
 body.preset-amazonMusic .card,
-body.preset-amazonMusic .album-card,
 body.preset-amazonMusic .artist-card,
-body.preset-amazonMusic .playlist-card,
 body.preset-amazonMusic .track-card {
     background: var(--bg-card);
     border-radius: var(--radius-card);
 }
 
 body.preset-spotify .card:hover,
-body.preset-spotify .album-card:hover,
 body.preset-spotify .artist-card:hover,
-body.preset-spotify .playlist-card:hover,
 body.preset-spotify .track-card:hover,
 body.preset-amazonMusic .card:hover,
-body.preset-amazonMusic .album-card:hover,
 body.preset-amazonMusic .artist-card:hover,
-body.preset-amazonMusic .playlist-card:hover,
 body.preset-amazonMusic .track-card:hover {
     background: var(--bg-card-hover);
 }
@@ -1698,11 +1650,7 @@ body.preset-amazonMusic h3 {
 }
 
 body.preset-spotify .muted,
-body.preset-spotify .secondary-text,
-body.preset-spotify .text-muted,
 body.preset-amazonMusic .muted,
-body.preset-amazonMusic .secondary-text,
-body.preset-amazonMusic .text-muted,
 body.preset-amazonMusic .amazon-home-heading > span,
 body.preset-amazonMusic .amazon-home-tools p,
 body.preset-amazonMusic .amazon-library-sub,
@@ -1711,14 +1659,10 @@ body.preset-amazonMusic .amazon-library-meta {
 }
 
 body.preset-spotify .primary,
-body.preset-spotify .primary-btn,
 body.preset-spotify .play-btn,
-body.preset-spotify .play-button,
 body.preset-spotify #playBtn,
 body.preset-amazonMusic .primary,
-body.preset-amazonMusic .primary-btn,
-body.preset-amazonMusic .play-btn,
-body.preset-amazonMusic .play-button {
+body.preset-amazonMusic .play-btn{
     background: var(--accent-blue);
     border-color: var(--accent-blue);
     color: var(--on-accent, #071019);
@@ -1726,9 +1670,7 @@ body.preset-amazonMusic .play-button {
 
 body.preset-spotify #playBtn:hover,
 body.preset-amazonMusic .primary:hover,
-body.preset-amazonMusic .primary-btn:hover,
-body.preset-amazonMusic .play-btn:hover,
-body.preset-amazonMusic .play-button:hover {
+body.preset-amazonMusic .play-btn:hover{
     background: var(--accent-blue-bright);
     border-color: var(--accent-blue-bright);
     color: var(--on-accent-bright, #071019);
@@ -1742,19 +1684,15 @@ body.preset-amazonMusic input[type="range"] {
 body.preset-spotify .accent,
 body.preset-spotify .active,
 body.preset-spotify .selected,
-body.preset-spotify .progress-fill,
 body.preset-amazonMusic .accent,
 body.preset-amazonMusic .active,
-body.preset-amazonMusic .selected,
-body.preset-amazonMusic .progress-fill {
+body.preset-amazonMusic .selected{
     --accent-color: var(--accent-blue-bright);
 }
 
 body.preset-spotify a:hover,
-body.preset-spotify .accent-text,
 body.preset-spotify .mode-btn.active,
 body.preset-amazonMusic a:hover,
-body.preset-amazonMusic .accent-text,
 body.preset-amazonMusic .amazon-filter-chip[aria-pressed="true"] {
     color: var(--accent-blue-bright);
 }
@@ -1834,11 +1772,7 @@ body.preset-amazonMusic .amazon-home-tools h1 {
 body.preset-spotify .np-sub,
 body.preset-spotify .time,
 body.preset-spotify .sidebar *,
-body.preset-spotify .text-muted,
-body.preset-spotify .secondary-text,
 body.preset-amazonMusic .time,
-body.preset-amazonMusic .text-muted,
-body.preset-amazonMusic .secondary-text,
 body.preset-amazonMusic .amazon-library-sub,
 body.preset-amazonMusic .amazon-library-meta,
 body.preset-amazonMusic .amazon-home-tools p,
@@ -1849,9 +1783,7 @@ body.preset-amazonMusic .amazon-home-heading > span {
 body.preset-spotify .mode-btn.active,
 body.preset-spotify .spotify-album-tracks .album-track-row.active .album-track-title,
 body.preset-spotify a:hover,
-body.preset-spotify .accent-text,
 body.preset-amazonMusic a:hover,
-body.preset-amazonMusic .accent-text,
 body.preset-amazonMusic .amazon-active-filter button {
     color: var(--accent-blue-bright);
 }
@@ -1859,37 +1791,10 @@ body.preset-amazonMusic .amazon-active-filter button {
 body.preset-spotify .track-item.active,
 body.preset-spotify .track-item.selected,
 body.preset-spotify .nav-item.active,
-body.preset-spotify .nav-link.active,
-body.preset-spotify .sidebar-item.active,
 body.preset-amazonMusic .track-item.active,
 body.preset-amazonMusic .track-item.selected,
-body.preset-amazonMusic .nav-item.active,
-body.preset-amazonMusic .nav-link.active,
-body.preset-amazonMusic .sidebar-item.active {
+body.preset-amazonMusic .nav-item.active{
     background: color-mix(in srgb, var(--accent-blue-bright) 14%, transparent);
-}
-
-/* ============================================================
-   SHARED PRESET POLISH
-   ============================================================ */
-
-body.preset-spotify .track-delete-btn,
-body.preset-amazonMusic .track-delete-btn {
-    border-color: rgba(255, 255, 255, 0.10);
-}
-
-
-body.preset-spotify .track-delete-btn:hover {
-    background: #1ed760;
-    border-color: #1ed760;
-    color: #000000;
-}
-
-
-body.preset-amazonMusic .track-delete-btn:hover {
-    background: #00a8e1;
-    border-color: #00a8e1;
-    color: #ffffff;
 }
 
 
@@ -2055,9 +1960,7 @@ body.settings-page-active #customizeDrawer .settings-help-panel{padding:0 4px 28
 
 /* Spotify's layout must not lock the user's independent appearance toggles. */
 body.preset-spotify .card,
-body.preset-spotify .album-card,
 body.preset-spotify .artist-card,
-body.preset-spotify .playlist-card,
 body.preset-spotify .track-card{border-color:var(--line)!important}
 
 body.preset-spotify.sidebar-blur .sidebar{
@@ -2097,34 +2000,22 @@ body.preset-spotify .sidebar .playlist-thumb-wrap{
     flex-basis:var(--playlist-thumb-size,24px)!important;
 }
 body.preset-spotify.compact-cards .card,
-body.preset-spotify.compact-cards .album-card,
 body.preset-spotify.compact-cards .artist-card,
-body.preset-spotify.compact-cards .playlist-card,
 body.preset-spotify.compact-cards .track-card{padding:9px!important}
 body.preset-spotify.no-card-lift .card:hover,
-body.preset-spotify.no-card-lift .album-card:hover,
 body.preset-spotify.no-card-lift .artist-card:hover,
-body.preset-spotify.no-card-lift .playlist-card:hover,
 body.preset-spotify.no-card-lift .track-card:hover{transform:none!important;box-shadow:var(--shadow-card,none)!important}
 body.preset-spotify:not(.no-card-lift) .card:hover,
-body.preset-spotify:not(.no-card-lift) .album-card:hover,
 body.preset-spotify:not(.no-card-lift) .artist-card:hover,
-body.preset-spotify:not(.no-card-lift) .playlist-card:hover,
 body.preset-spotify:not(.no-card-lift) .track-card:hover{transform:translateY(-2px)}
 body.preset-spotify.style-flat .card,
-body.preset-spotify.style-flat .album-card,
 body.preset-spotify.style-flat .artist-card,
-body.preset-spotify.style-flat .playlist-card,
 body.preset-spotify.style-flat .track-card{box-shadow:none!important}
 body.preset-spotify.style-outline .card,
-body.preset-spotify.style-outline .album-card,
 body.preset-spotify.style-outline .artist-card,
-body.preset-spotify.style-outline .playlist-card,
 body.preset-spotify.style-outline .track-card{background:transparent!important;border:1px solid var(--line-bright)!important;box-shadow:none!important}
 body.preset-spotify.style-glass .card,
-body.preset-spotify.style-glass .album-card,
 body.preset-spotify.style-glass .artist-card,
-body.preset-spotify.style-glass .playlist-card,
 body.preset-spotify.style-glass .track-card{background:color-mix(in srgb,var(--bg-card) 78%,transparent)!important;backdrop-filter:blur(12px)}
 body.preset-spotify.bold-titles .card-title,
 body.preset-spotify.bold-titles .track-title,
@@ -2139,7 +2030,6 @@ body.preset-spotify:not(.sidebar-blur) .sidebar{backdrop-filter:none;-webkit-bac
 body.preset-spotify.high-contrast{--line:rgba(255,255,255,.22)!important;--line-bright:rgba(255,255,255,.38)!important}
 body.preset-spotify.high-contrast .sidebar{border-right:1px solid var(--line-bright)!important}
 body.preset-spotify:not(.high-contrast) .sidebar{border-right-color:var(--line)!important}
-body.preset-spotify.hairlines-off{--line:transparent}
 body.preset-spotify.soft-atmosphere .main{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-blue) 14%,#10151b) 0%,var(--bg) 340px)!important}
 body.preset-spotify.patterned-page .main{background-image:radial-gradient(color-mix(in srgb,var(--text-dim) 12%,transparent) .7px,transparent .7px)!important;background-size:12px 12px!important}
 body.preset-spotify.patterned-page.soft-atmosphere .main{background-image:radial-gradient(color-mix(in srgb,var(--text-dim) 12%,transparent) .7px,transparent .7px),linear-gradient(180deg,color-mix(in srgb,var(--accent-blue) 14%,#10151b) 0%,var(--bg) 340px)!important;background-size:12px 12px,100% 100%!important}
@@ -2147,16 +2037,11 @@ body.preset-spotify.patterned-page.soft-atmosphere .main{background-image:radial
 
 /* Radius and divider preferences remain live under the Spotify preset. */
 body.preset-spotify .card,
-body.preset-spotify .album-card,
 body.preset-spotify .artist-card,
-body.preset-spotify .playlist-card,
 body.preset-spotify .track-card{border-radius:var(--radius-card,8px)!important}
 body.preset-spotify .sidebar .playlist-thumb-wrap,
 body.preset-spotify .sidebar .playlist-thumb-wrap img{border-radius:var(--radius-thumb,3px)!important}
 body.preset-spotify.no-hairlines:not(.high-contrast) .card,
-body.preset-spotify.no-hairlines:not(.high-contrast) .album-card,
 body.preset-spotify.no-hairlines:not(.high-contrast) .artist-card,
-body.preset-spotify.no-hairlines:not(.high-contrast) .playlist-card,
 body.preset-spotify.no-hairlines:not(.high-contrast) .track-card,
-body.preset-spotify.no-hairlines:not(.high-contrast) .sidebar,
-body.preset-spotify.no-hairlines:not(.high-contrast) .settings-panel{border-color:transparent!important}
+body.preset-spotify.no-hairlines:not(.high-contrast) .sidebar{border-color:transparent!important}

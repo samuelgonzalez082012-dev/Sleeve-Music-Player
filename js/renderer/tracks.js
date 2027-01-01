@@ -1918,47 +1918,6 @@ const titleVariants = [...new Set([
     });
   }
 
-  function deleteTrack(id){
-    const index = playlist.findIndex(t => t.id === id);
-    if (index === -1) return;
-    const track = playlist[index];
-    if (!confirm(`Delete "${track.title}" from your library? This cannot be undone.`)) return;
-
-    const wasCurrent = index === currentIndex;
-    if (wasCurrent) stopEverything();
-    if (lyricsEditTrackId === id) closeLyricsEditor();
-
-    try{ URL.revokeObjectURL(track.url); }catch(e){}
-    playlist.splice(index, 1);
-    dbDeleteTrack(id);
-
-    playlists.forEach(pl => {
-      if (pl.trackIds.includes(id)){
-        pl.trackIds = pl.trackIds.filter(tid => tid !== id);
-        dbPutPlaylist(pl);
-      }
-    });
-
-    if (wasCurrent || playlist.length === 0){
-      currentIndex = -1;
-      npTitle.textContent = 'Nothing playing';
-      npSub.textContent = '—';
-      stageTitle.textContent = 'Nothing playing';
-      stageSub.textContent = 'Pick a track from your shelf below';
-      stageBadge.style.display = 'none';
-      stageVisual.classList.remove('has-video');
-      updateNowPlayingArt(null);
-      stagePanel.classList.remove('has-video');
-      mediaEl.controls = false;
-      videoPipBtn.style.display = 'none';
-      updateLyricsToggleVisibility();
-      if (lyricsPanelOpen) renderLyricsPanel();
-    } else if (index < currentIndex){
-      currentIndex -= 1;
-    }
-
-    scheduleRender(searchInput.value);
-  }
 
   function renameTrack(id, newTitle){
     const track = playlist.find(t => t.id === id);
