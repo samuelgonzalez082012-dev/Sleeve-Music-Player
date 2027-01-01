@@ -12,6 +12,7 @@ const preload = read('js/main/preload.js');
 const html = read('html/index.html');
 const css = read('css/Main.css');
 const menu = read('js/renderer/native-menu.js');
+const settings = read('js/renderer/settings.js');
 
 assert.match(app, /frame:\s*false/);
 assert.match(app, /ipcMain\.handle\('window:get-state'/);
@@ -29,5 +30,13 @@ assert.match(css, /\.sleeve-window-close:hover/);
 assert.match(css, /\.sleeve-window-control\[data-maximized="true"\]/);
 assert.match(menu, /dblclick/);
 assert.match(menu, /syncWindowState/);
+assert.match(html, /class="sleeve-menu-brand-icon"/);
+assert.match(html, /id="titleBarBrandSeg"/);
+assert.match(html, /Sleeve text/);
+assert.match(css, /background-image:\s*var\(--app-icon\)/);
+assert.match(settings, /titleBarBrand:\s*'text'/);
+assert.match(settings, /titlebar-brand-icon/);
+assert.match(settings, /setSegmented\('titleBarBrandSeg'/);
+assert.match(settings, /updateSetting\(\{ titleBarBrand: btn\.dataset\.value \}\)/);
 
 console.log('[Sleeve tests] Frameless theme-aware title bar checks passed.');

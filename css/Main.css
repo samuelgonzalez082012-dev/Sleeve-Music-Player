@@ -3295,3 +3295,18 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
 @media(prefers-reduced-motion:reduce){
   .sleeve-window-control{transition:none}
 }
+/* The title-bar mark reuses the current Sleeve app icon shown in the sidebar. */
+.sleeve-menu-brand-icon{
+  display:none;
+  width:22px;
+  height:22px;
+  flex:0 0 22px;
+  border-radius:6px;
+  background-image:var(--app-icon);
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 0 0 1px var(--line);
+}
+body.titlebar-brand-icon .sleeve-menu-brand-icon{display:block}
+body.titlebar-brand-icon .sleeve-menu-brand-text{display:none}
+.sleeve-menu-brand-text{font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:none}

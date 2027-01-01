@@ -65,6 +65,7 @@
     topPageNavigation: false,
     navPositions: null,
     appPreset: 'sleeve',
+    titleBarBrand: 'text',
   };
 
   const ACCENTS = {
@@ -664,6 +665,7 @@
     document.body.classList.toggle('preset-sleeve', settings.appPreset === 'sleeve');
     document.body.classList.toggle('preset-spotify', settings.appPreset === 'spotify');
     document.body.classList.toggle('preset-amazonMusic', settings.appPreset === 'amazonMusic');
+    document.body.classList.toggle('titlebar-brand-icon', settings.titleBarBrand === 'icon');
     document.documentElement.style.setProperty('--stage-artwork-blur', `${Math.max(0, Math.min(64, Number(settings.artworkBackgroundBlur ?? 38)))}px`);
     document.documentElement.style.setProperty('--stage-artwork-intensity', String(Math.max(0, Math.min(100, Number(settings.artworkBackgroundIntensity ?? 72))) / 100));
     document.documentElement.style.setProperty('--stage-artwork-saturation', `${Math.max(0, Math.min(200, Number(settings.artworkBackgroundSaturation ?? 125)))}%`);
@@ -755,6 +757,7 @@
     setSegmented('thumbnailFitSeg', settings.thumbnailFit || 'cover');
     setSegmented('rowDensitySeg', settings.rowDensity || 'comfortable');
     setSegmented('appStyleSeg', settings.appPreset || 'sleeve');
+    setSegmented('titleBarBrandSeg', settings.titleBarBrand || 'text');
   }
 
   function setSegmented(id, value){
@@ -1240,6 +1243,13 @@
     const v = parseInt(e.target.value, 10);
     document.getElementById('radiusValue').textContent = v;
     updateSetting({ radius: v });
+  });
+
+  document.querySelectorAll('#titleBarBrandSeg button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      updateSetting({ titleBarBrand: btn.dataset.value });
+      setSegmented('titleBarBrandSeg', btn.dataset.value);
+    });
   });
 
   // Card style / font / view segmented controls
