@@ -67,10 +67,6 @@
       catch (error) { console.error('[Sleeve menu] Action failed:', error); }
     }
   });
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
-  const mod = isMac ? 'Meta' : 'Control';
-  const devItem = bar.querySelector('[data-dev-only]');
-  if (devItem && !/Electron/i.test(navigator.userAgent)) devItem.hidden = true;
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') { closeMenus(); return; }
     if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
@@ -82,5 +78,4 @@
     if (action === 'add-media') document.getElementById('addBtn')?.click();
     else window.electronAPI?.runWindowMenuAction(action).catch(error => console.error('[Sleeve menu] Shortcut failed:', error));
   });
-  void mod;
 })();
