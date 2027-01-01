@@ -78,4 +78,26 @@
     if (action === 'add-media') document.getElementById('addBtn')?.click();
     else window.electronAPI?.runWindowMenuAction(action).catch(error => console.error('[Sleeve menu] Shortcut failed:', error));
   });
+
+  const maximizeButton = document.getElementById('sleeveMaximizeButton');
+  const syncWindowState = (state) => {
+    if (!maximizeButton || !state) return;
+    const maximized = Boolean(state.isMaximized);
+    maximizeButton.dataset.maximized = String(maximized);
+    maximizeButton.setAttribute('aria-pressed', String(maximized));
+    maximizeButton.setAttribute('aria-label', maximized ? 'Restore' : 'Maximize');
+    maximizeButton.title = maximized ? 'Restore' : 'Maximize';
+  };
+  window.electronAPI?.getWindowState()
+    .then(syncWindowState)
+    .catch(error => console.warn('[Sleeve window] Could not read window state:', error));
+  window.electronAPI?.onWindowStateChanged(syncWindowState);
+
+  // The frameless window uses this draggable region in place of the OS title bar.
+  // Double-clicking empty title-bar space keeps the familiar maximize/restore gesture.
+  bar.addEventListener('dblclick', event => {
+    if (event.target.closest('.sleeve-menu-groups, .sleeve-window-controls, button, a, input')) return;
+    window.electronAPI?.runWindowMenuAction('toggle-maximize')
+      .catch(error => console.error('[Sleeve window] Could not toggle maximize:', error));
+  });
 })();

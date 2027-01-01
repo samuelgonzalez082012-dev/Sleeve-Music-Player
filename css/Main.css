@@ -3123,7 +3123,7 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
 }
 
 
-/* Theme-aware Electron application menu (the native title bar remains OS-managed). */
+/* Theme-aware Electron application menu and frameless window title bar. */
 .sleeve-menu-bar{
   position:relative;z-index:1000;display:flex;align-items:center;gap:18px;
   min-height:36px;padding:0 14px;background:var(--bg-sidebar);
@@ -3146,3 +3146,152 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
 .sleeve-menu-separator{height:1px;margin:5px 3px;background:var(--line-bright)}
 .sleeve-menu-popover button[hidden]{display:none}
 @media(max-width:520px){.sleeve-menu-bar{gap:8px;padding:0 8px}.sleeve-menu-brand{display:none}.sleeve-menu-trigger{padding:0 9px}}
+
+
+/* Frameless, theme-aware Sleeve title bar and native-window replacements. */
+.sleeve-menu-bar{
+  display:flex;
+  align-items:stretch;
+  gap:12px;
+  height:40px;
+  min-height:40px;
+  padding:0 0 0 14px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg-sidebar);
+  color:var(--text-dim);
+  font:500 12px var(--sans);
+  user-select:none;
+  -webkit-app-region:drag;
+}
+.sleeve-menu-brand{
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.18em;
+  color:var(--accent-blue-bright);
+  opacity:.9;
+}
+.sleeve-menu-groups{
+  display:flex;
+  flex:0 0 auto;
+  align-items:stretch;
+  gap:3px;
+  height:40px;
+  -webkit-app-region:no-drag;
+}
+.sleeve-menu-group{position:relative;display:flex;align-items:center}
+.sleeve-menu-trigger{
+  height:28px;
+  padding:0 11px;
+  border:0;
+  border-radius:6px;
+  background:transparent;
+  color:var(--text-dim);
+  font:inherit;
+  cursor:pointer;
+}
+.sleeve-menu-trigger:hover,
+.sleeve-menu-trigger[aria-expanded="true"],
+.sleeve-menu-trigger:focus-visible{
+  background:var(--bg-elevated);
+  color:var(--text);
+  outline:none;
+}
+.sleeve-window-drag-space{
+  flex:1 1 auto;
+  min-width:12px;
+  -webkit-app-region:drag;
+}
+.sleeve-window-controls{
+  display:flex;
+  flex:0 0 auto;
+  align-items:stretch;
+  height:40px;
+  -webkit-app-region:no-drag;
+}
+.sleeve-window-control{
+  display:grid;
+  width:46px;
+  height:40px;
+  padding:0;
+  place-items:center;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--text-dim);
+  cursor:pointer;
+  transition:background .12s ease,color .12s ease;
+}
+.sleeve-window-control:hover,
+.sleeve-window-control:focus-visible{
+  background:var(--bg-elevated-2);
+  color:var(--text);
+  outline:none;
+}
+.sleeve-window-control svg{
+  width:14px;
+  height:14px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.25;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.sleeve-window-icon-restore{display:none}
+.sleeve-window-control[data-maximized="true"] .sleeve-window-icon-maximize{display:none}
+.sleeve-window-control[data-maximized="true"] .sleeve-window-icon-restore{display:block}
+.sleeve-window-close:hover,
+.sleeve-window-close:focus-visible{
+  background:#c42b1c;
+  color:#fff;
+}
+.sleeve-menu-popover{
+  position:absolute;
+  top:calc(100% - 1px);
+  left:0;
+  z-index:1100;
+  min-width:218px;
+  padding:6px;
+  border:1px solid var(--line-bright);
+  border-radius:9px;
+  background:var(--bg-elevated);
+  box-shadow:var(--shadow-card);
+  color:var(--text);
+}
+.sleeve-menu-popover[hidden]{display:none}
+.sleeve-menu-popover button{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  width:100%;
+  min-height:32px;
+  padding:6px 9px;
+  border:0;
+  border-radius:5px;
+  background:transparent;
+  color:var(--text);
+  font:500 12px var(--sans);
+  text-align:left;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.sleeve-menu-popover button:hover,
+.sleeve-menu-popover button:focus-visible{
+  background:var(--bg-card-hover);
+  outline:none;
+}
+.sleeve-menu-popover kbd{font:10px var(--mono);color:var(--text-dimmer)}
+.sleeve-menu-separator{height:1px;margin:5px 3px;background:var(--line-bright)}
+.sleeve-menu-popover button[hidden]{display:none}
+@media(max-width:520px){
+  .sleeve-menu-bar{gap:5px;padding-left:8px}
+  .sleeve-menu-brand{display:none}
+  .sleeve-menu-trigger{padding:0 8px}
+  .sleeve-window-control{width:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  .sleeve-window-control{transition:none}
+}

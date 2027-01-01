@@ -10,6 +10,13 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron')
 
 contextBridge.exposeInMainWorld('electronAPI', {
   runWindowMenuAction: (action) => ipcRenderer.invoke('window:menu-action', action),
+  getWindowState: () => ipcRenderer.invoke('window:get-state'),
+  onWindowStateChanged: (callback) => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, state) => callback(state);
+    ipcRenderer.on('window:state-changed', listener);
+    return () => ipcRenderer.removeListener('window:state-changed', listener);
+  },
   // Resource updates expose a narrow check/status API; no arbitrary paths or URLs reach the renderer.
   listRepositoryFiles: () => ipcRenderer.invoke('resources:repository-files'),
   inspectRepositoryFile: (relativePath) => ipcRenderer.invoke('resources:inspect-repository-file', relativePath),

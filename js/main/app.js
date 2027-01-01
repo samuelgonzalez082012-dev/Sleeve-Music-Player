@@ -681,6 +681,16 @@ function registerSleeveWindowMenu() {
     }
     return true;
   });
+
+  ipcMain.handle('window:get-state', (event) => {
+    if (!mainWindow || event.sender !== mainWindow.webContents) {
+      return { isMaximized: false, isFullScreen: false };
+    }
+    return {
+      isMaximized: mainWindow.isMaximized(),
+      isFullScreen: mainWindow.isFullScreen()
+    };
+  });
 }
 
 function createWindow () {
@@ -688,6 +698,8 @@ function createWindow () {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
+    // Sleeve renders its own theme-aware title bar and window controls.
+    frame: false,
     // Never allow Electron to expose its fallback native menu bar.
     autoHideMenuBar: true,
     icon: path.join(APP_ROOT, 'assets', 'Icon.ico'),
@@ -698,6 +710,19 @@ function createWindow () {
   // Explicitly remove any per-window native menu as well as the global app menu.
   // The theme-aware HTML menu in index.html is the only visible application menu.
   mainWindow.setMenu(null)
+
+  const publishWindowState = () => {
+    if (!mainWindow || mainWindow.isDestroyed()) return;
+    mainWindow.webContents.send('window:state-changed', {
+      isMaximized: mainWindow.isMaximized(),
+      isFullScreen: mainWindow.isFullScreen()
+    });
+  };
+  mainWindow.on('maximize', publishWindowState);
+  mainWindow.on('unmaximize', publishWindowState);
+  mainWindow.on('enter-full-screen', publishWindowState);
+  mainWindow.on('leave-full-screen', publishWindowState);
+  mainWindow.on('restore', publishWindowState);
 
   // Prefer a complete, hash-verified managed page. The bundled page remains
   // the recovery target if the updated renderer fails its startup check.

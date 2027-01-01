@@ -12,9 +12,9 @@
   <link rel="stylesheet" href="../css/theme-studio.css">
 </head>
 <body>
-  <nav class="sleeve-menu-bar" id="sleeveMenuBar" aria-label="Application menu">
+  <header class="sleeve-menu-bar" id="sleeveMenuBar" aria-label="Sleeve window title bar">
     <div class="sleeve-menu-brand" aria-hidden="true">SLEEVE</div>
-    <div class="sleeve-menu-groups">
+    <nav class="sleeve-menu-groups" aria-label="Application menu">
       <div class="sleeve-menu-group">
         <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-file">File</button>
         <div class="sleeve-menu-popover" id="sleeve-menu-file" role="menu" hidden>
@@ -53,8 +53,21 @@
           <button type="button" role="menuitem" data-menu-action="toggle-maximize">Maximize / restore</button>
         </div>
       </div>
+    </nav>
+    <div class="sleeve-window-drag-space" aria-hidden="true"></div>
+    <div class="sleeve-window-controls" role="group" aria-label="Window controls">
+      <button class="sleeve-window-control" id="sleeveMinimizeButton" type="button" data-menu-action="minimize" aria-label="Minimize" title="Minimize">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10"/></svg>
+      </button>
+      <button class="sleeve-window-control" id="sleeveMaximizeButton" type="button" data-menu-action="toggle-maximize" aria-label="Maximize" title="Maximize" aria-pressed="false">
+        <svg class="sleeve-window-icon-maximize" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx=".7"/></svg>
+        <svg class="sleeve-window-icon-restore" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 5.5V3.8h6.7v6.7h-1.7M3.8 5.5h6.7v6.7H3.8z"/></svg>
+      </button>
+      <button class="sleeve-window-control sleeve-window-close" id="sleeveCloseButton" type="button" data-menu-action="close" aria-label="Close" title="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+      </button>
     </div>
-  </nav>
+  </header>
 
 
   <div class="app">
