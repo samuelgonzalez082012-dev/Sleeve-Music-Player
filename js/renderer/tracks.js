@@ -1716,6 +1716,7 @@ const titleVariants = [...new Set([
   function openLyricsEditor(trackId){
     const track = playlist.find(t => t.id === trackId);
     if (!track) return;
+    if (document.body.classList.contains('lyrics-immersive-mode')) setLyricsPageOpen(false);
     lyricsEditTrackId = trackId;
     lyricsModalTrackName.textContent = track.title;
     lyricsTextarea.value = track.lyrics || '';
