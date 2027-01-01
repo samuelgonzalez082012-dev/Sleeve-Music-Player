@@ -2059,15 +2059,42 @@ body.preset-spotify.no-hairlines:not(.high-contrast) .sidebar{border-color:trans
 }
 
 
-/* Immersive lyrics — the lyrics become the entire Sleeve window. */
+/* Full-window lyrics mode, entered from the normal lyrics page. Keep the
+   native Sleeve title bar and window controls accessible above the lyrics. */
+body.lyrics-immersive-mode .app > .sidebar,
+body.lyrics-immersive-mode .main-topbar,
+body.lyrics-immersive-mode .queue-panel,
+body.lyrics-immersive-mode .player-bar,
+body.lyrics-immersive-mode .bottom-player,
+body.lyrics-immersive-mode .now-playing-bar{
+  display:none !important;
+}
+body.lyrics-immersive-mode .app,
+body.lyrics-immersive-mode .app > .main{
+  width:100% !important;
+  max-width:none !important;
+  min-width:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+body.lyrics-immersive-mode .main-content{
+  width:100% !important;
+  max-width:none !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+}
+body.lyrics-immersive-mode .main-content.lyrics-page-open > :not(#lyricsPanel){
+  display:none !important;
+}
 body.lyrics-immersive-mode .lyrics-panel.open{
   position:fixed !important;
-  inset:0 !important;
+  inset:42px 0 0 0 !important;
   z-index:9999 !important;
   display:flex !important;
   flex-direction:column !important;
-  width:100vw !important;
-  height:100vh !important;
+  width:100% !important;
+  height:calc(100vh - 42px) !important;
   max-height:none !important;
   min-height:0 !important;
   margin:0 !important;
@@ -2083,7 +2110,7 @@ body.lyrics-immersive-mode .lyrics-page-header{
   flex:0 0 auto;
   width:100%;
   box-sizing:border-box;
-  padding:clamp(34px,7vh,76px) 80px 18px !important;
+  padding:clamp(34px,7vh,76px) 190px 18px !important;
   text-align:center;
 }
 body.lyrics-immersive-mode .lyrics-page-header h2{
@@ -2094,10 +2121,10 @@ body.lyrics-immersive-mode .lyrics-page-header #lyricsPageArtist{
   color:var(--text-dim);
   font-size:clamp(13px,1.3vw,17px);
 }
+.lyrics-immersive-enter,
 .lyrics-immersive-exit{
   position:absolute;
   top:18px;
-  right:22px;
   z-index:3;
   display:inline-flex;
   align-items:center;
@@ -2114,12 +2141,20 @@ body.lyrics-immersive-mode .lyrics-page-header #lyricsPageArtist{
   cursor:pointer;
   transition:background .18s ease,color .18s ease,border-color .18s ease;
 }
+.lyrics-immersive-enter{right:18px;}
+.lyrics-immersive-exit{right:150px;}
+.lyrics-immersive-enter:hover,
 .lyrics-immersive-exit:hover{
   color:var(--text);
   border-color:var(--accent-blue-bright);
   background:var(--bg-elevated);
 }
-.lyrics-immersive-exit svg{width:15px;height:15px;transform:rotate(180deg);}
+.lyrics-immersive-enter svg,
+.lyrics-immersive-exit svg{width:15px;height:15px;}
+.lyrics-immersive-exit svg{transform:rotate(180deg);}
+.lyrics-immersive-enter[aria-hidden="true"],
+.lyrics-immersive-exit[aria-hidden="true"]{display:none !important;}
+body:not(.lyrics-immersive-mode) .lyrics-immersive-exit{display:none !important;}
 body.lyrics-immersive-mode .lyrics-panel-lines{
   flex:1 1 auto;
   width:100%;
@@ -2152,6 +2187,7 @@ body.lyrics-immersive-mode .lyrics-empty{
 }
 @media(max-width:600px){
   body.lyrics-immersive-mode .lyrics-page-header{padding:62px 22px 14px !important;}
-  .lyrics-immersive-exit{top:12px;right:12px;}
+  .lyrics-immersive-enter{top:12px;right:12px;}
+  .lyrics-immersive-exit{top:12px;right:130px;}
   body.lyrics-immersive-mode .lyrics-panel-lines{padding:14px 22px 34px;}
 }
