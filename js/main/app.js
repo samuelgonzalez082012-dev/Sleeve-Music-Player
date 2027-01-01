@@ -688,11 +688,16 @@ function createWindow () {
   mainWindow = new BrowserWindow({
     width: 1280,
     height: 800,
+    // Never allow Electron to expose its fallback native menu bar.
+    autoHideMenuBar: true,
     icon: path.join(APP_ROOT, 'assets', 'Icon.ico'),
     webPreferences: {
       preload: getResourceUpdateService().getActiveMainModulePath('preload.js') || path.join(__dirname, 'preload.js')
     }
   })
+  // Explicitly remove any per-window native menu as well as the global app menu.
+  // The theme-aware HTML menu in index.html is the only visible application menu.
+  mainWindow.setMenu(null)
 
   // Prefer a complete, hash-verified managed page. The bundled page remains
   // the recovery target if the updated renderer fails its startup check.
