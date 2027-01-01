@@ -659,7 +659,7 @@ function registerSleeveWindowMenu() {
   const actions = new Set([
     'undo', 'redo', 'cut', 'copy', 'paste', 'select-all',
     'minimize', 'toggle-maximize', 'close', 'reload',
-    'zoom-in', 'zoom-out', 'zoom-reset', 'toggle-devtools'
+    'zoom-in', 'zoom-out', 'zoom-reset'
   ]);
   ipcMain.handle('window:menu-action', (event, action) => {
     if (!mainWindow || event.sender !== mainWindow.webContents || !actions.has(action)) return false;
@@ -678,7 +678,6 @@ function registerSleeveWindowMenu() {
       case 'zoom-in': contents.setZoomLevel(Math.min(5, contents.getZoomLevel() + 0.5)); break;
       case 'zoom-out': contents.setZoomLevel(Math.max(-5, contents.getZoomLevel() - 0.5)); break;
       case 'zoom-reset': contents.setZoomLevel(0); break;
-      case 'toggle-devtools': if (!app.isPackaged) contents.toggleDevTools(); break;
     }
     return true;
   });
