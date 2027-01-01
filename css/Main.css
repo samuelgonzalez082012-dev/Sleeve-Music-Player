@@ -3297,7 +3297,9 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
 }
 /* Sidebar branding preference: use the packaged Sleeve icon or the wordmark. */
 body.sidebar-brand-icon .brand-mark{
-  background-image:url('../assets/Icon.ico');
+  /* Reuse the app icon already embedded in the stylesheet. Loading the .ico
+     directly as a CSS background is unreliable in some renderer builds. */
+  background-image:var(--app-icon);
   background-size:cover;
   background-position:center;
 }
