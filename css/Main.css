@@ -3121,3 +3121,28 @@ body.high-contrast .top-page-nav{border-color:var(--line-bright)}
   .pagination-pages{flex:1 1 100%;gap:5px}
   .pagination-btn{padding:8px 10px}
 }
+
+
+/* Theme-aware Electron application menu (the native title bar remains OS-managed). */
+.sleeve-menu-bar{
+  position:relative;z-index:1000;display:flex;align-items:center;gap:18px;
+  min-height:36px;padding:0 14px;background:var(--bg-sidebar);
+  color:var(--text-dim);border-bottom:1px solid var(--line);
+  font:500 12px var(--sans);user-select:none;-webkit-app-region:drag;
+}
+.sleeve-menu-brand{font-size:9px;font-weight:800;letter-spacing:.18em;color:var(--accent-blue-bright);opacity:.9}
+.sleeve-menu-groups{display:flex;align-items:stretch;gap:3px;height:36px;-webkit-app-region:no-drag}
+.sleeve-menu-group{position:relative;display:flex;align-items:center}
+.sleeve-menu-trigger{height:28px;padding:0 11px;border:0;border-radius:6px;background:transparent;color:var(--text-dim);font:inherit;cursor:pointer}
+.sleeve-menu-trigger:hover,.sleeve-menu-trigger[aria-expanded="true"],.sleeve-menu-trigger:focus-visible{background:var(--bg-elevated);color:var(--text);outline:none}
+.sleeve-menu-popover{position:absolute;top:calc(100% - 1px);left:0;z-index:1100;min-width:218px;padding:6px;
+  border:1px solid var(--line-bright);border-radius:9px;background:var(--bg-elevated);
+  box-shadow:var(--shadow-card);color:var(--text)}
+.sleeve-menu-popover[hidden]{display:none}
+.sleeve-menu-popover button{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-height:32px;padding:6px 9px;
+  border:0;border-radius:5px;background:transparent;color:var(--text);font:500 12px var(--sans);text-align:left;white-space:nowrap;cursor:pointer}
+.sleeve-menu-popover button:hover,.sleeve-menu-popover button:focus-visible{background:var(--bg-card-hover);outline:none}
+.sleeve-menu-popover kbd{font:10px var(--mono);color:var(--text-dimmer)}
+.sleeve-menu-separator{height:1px;margin:5px 3px;background:var(--line-bright)}
+.sleeve-menu-popover button[hidden]{display:none}
+@media(max-width:520px){.sleeve-menu-bar{gap:8px;padding:0 8px}.sleeve-menu-brand{display:none}.sleeve-menu-trigger{padding:0 9px}}
