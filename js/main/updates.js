@@ -12,7 +12,7 @@ const https = require('node:https');
 const crypto = require('node:crypto');
 const vm = require('node:vm');
 
-const REPOSITORY = 'samuelgonzalez082012-dev/Sleeve-App';
+const REPOSITORY = 'samuelgonzalez082012-dev/Sleeve-Music-Player';
 const BRANCH = 'main';
 const API_ROOT = 'https://api.github.com/repos/' + REPOSITORY;
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
