@@ -1,7 +1,7 @@
 
 
 // Modules to control application life and create native browser window
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron')
+const { app, BrowserWindow, ipcMain, shell, dialog, Menu } = require('electron')
 const path = require('node:path')
 const http = require('node:http')
 const { spawn } = require('node:child_process')
@@ -653,6 +653,37 @@ ipcMain.handle('shell:show-in-folder', async (_event, filePath) => {
 
 
 
+// Sleeve's theme-aware HTML menu replaces Electron's OS-rendered menu bar.
+function registerSleeveWindowMenu() {
+  Menu.setApplicationMenu(null);
+  const actions = new Set([
+    'undo', 'redo', 'cut', 'copy', 'paste', 'select-all',
+    'minimize', 'toggle-maximize', 'close', 'reload',
+    'zoom-in', 'zoom-out', 'zoom-reset', 'toggle-devtools'
+  ]);
+  ipcMain.handle('window:menu-action', (event, action) => {
+    if (!mainWindow || event.sender !== mainWindow.webContents || !actions.has(action)) return false;
+    const contents = mainWindow.webContents;
+    switch (action) {
+      case 'undo': contents.undo(); break;
+      case 'redo': contents.redo(); break;
+      case 'cut': contents.cut(); break;
+      case 'copy': contents.copy(); break;
+      case 'paste': contents.paste(); break;
+      case 'select-all': contents.selectAll(); break;
+      case 'minimize': mainWindow.minimize(); break;
+      case 'toggle-maximize': mainWindow.isMaximized() ? mainWindow.unmaximize() : mainWindow.maximize(); break;
+      case 'close': mainWindow.close(); break;
+      case 'reload': contents.reload(); break;
+      case 'zoom-in': contents.setZoomLevel(Math.min(5, contents.getZoomLevel() + 0.5)); break;
+      case 'zoom-out': contents.setZoomLevel(Math.max(-5, contents.getZoomLevel() - 0.5)); break;
+      case 'zoom-reset': contents.setZoomLevel(0); break;
+      case 'toggle-devtools': if (!app.isPackaged) contents.toggleDevTools(); break;
+    }
+    return true;
+  });
+}
+
 function createWindow () {
   // Create the browser window.
   mainWindow = new BrowserWindow({
@@ -772,6 +803,7 @@ ipcMain.handle('spotify:login', async (_event, authUrl) => {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.whenReady().then(() => {
+  registerSleeveWindowMenu()
   createWindow()
   startAutomaticResourceChecks()
 
