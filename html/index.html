@@ -255,9 +255,13 @@
         <div class="lyrics-panel" id="lyricsPanel">
           <canvas class="visualizer-canvas lyrics-visualizer-canvas" id="lyricsVisualizerCanvas" aria-hidden="true"></canvas>
           <div class="lyrics-page-header">
-            <button class="lyrics-immersive-exit" id="lyricsImmersiveExit" type="button" aria-label="Exit immersive lyrics" title="Exit immersive lyrics">
+            <button class="lyrics-immersive-enter" id="lyricsImmersiveEnter" type="button" aria-label="Fullscreen lyrics" title="Fullscreen lyrics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3"/></svg>
+              <span>Fullscreen</span>
+            </button>
+            <button class="lyrics-immersive-exit" id="lyricsImmersiveExit" type="button" aria-label="Exit fullscreen lyrics" title="Exit fullscreen lyrics">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-              <span>Exit</span>
+              <span>Exit fullscreen</span>
             </button>
             <div class="lyrics-page-eyebrow">Now playing</div>
             <h2 id="lyricsPageTitle">Lyrics</h2>
