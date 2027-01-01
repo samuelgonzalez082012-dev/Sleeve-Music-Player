@@ -1369,6 +1369,7 @@
   const lyricsPageBtn = document.getElementById('playerLyricsBtn');
   const lyricsPageTitle = document.getElementById('lyricsPageTitle');
   const lyricsPageArtist = document.getElementById('lyricsPageArtist');
+  const lyricsImmersiveExitBtn = document.getElementById('lyricsImmersiveExit');
   const mainContent = document.querySelector('.main-content');
   let lyricsFetchAttempts = new Map(); // Track which tracks we've already tried to fetch for
 
@@ -1611,10 +1612,12 @@ const titleVariants = [...new Set([
   function setLyricsPageOpen(open){
     lyricsPageOpen = open;
     mainContent.classList.toggle('lyrics-page-open', open);
+    document.body.classList.toggle('lyrics-immersive-mode', open);
     lyricsPageBtn.classList.toggle('active', open);
     lyricsPageBtn.setAttribute('aria-pressed', String(open));
     lyricsPageBtn.title = open ? 'Hide lyrics' : 'Show lyrics';
     lyricsPageBtn.setAttribute('aria-label', lyricsPageBtn.title);
+    if (lyricsImmersiveExitBtn) lyricsImmersiveExitBtn.setAttribute('aria-hidden', String(!open));
 
     lyricsPanelOpen = open;
     lyricsPanel.classList.toggle('open', open);
@@ -1629,6 +1632,15 @@ const titleVariants = [...new Set([
     if (currentIndex === -1) return;
     setLyricsPageOpen(!lyricsPageOpen);
   });
+
+  lyricsImmersiveExitBtn?.addEventListener('click', closeLyricsPage);
+
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !document.body.classList.contains('lyrics-immersive-mode')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    closeLyricsPage();
+  }, true);
 
   function renderLyricsPanel(){
     const track = currentIndex !== -1 ? playlist[currentIndex] : null;
