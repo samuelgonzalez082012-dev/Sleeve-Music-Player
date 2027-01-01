@@ -60,9 +60,8 @@
   }
   .brand{ display:flex; align-items:center; gap:10px; padding: 0 10px; }
   .brand-mark{
-    width:28px; height:28px; border-radius:8px; flex-shrink:0;
-    background-image: var(--app-icon);
-    background-size: cover;
+    display:block; width:28px; height:28px; border-radius:8px; flex-shrink:0;
+    object-fit:contain;
     box-shadow: 0 0 0 1px var(--line), 0 4px 12px rgba(23,171,232,0.30);
   }
   .brand h1{ font-family: var(--serif); font-size: 19px; font-weight:700; letter-spacing: 0.4px; }
@@ -3302,6 +3301,10 @@ body.sidebar-brand-icon .brand-mark{
   background-image:var(--app-icon);
   background-size:cover;
   background-position:center;
+}
+body.sidebar-brand-icon .brand-mark{
+  /* Use the current packaged icon asset directly; img handles ICO files more reliably than CSS backgrounds. */
+  background-image:none;
 }
 body.sidebar-brand-icon .brand h1{display:none}
 body:not(.sidebar-brand-icon) .brand-mark{display:none}
