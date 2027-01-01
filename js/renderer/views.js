@@ -1770,7 +1770,7 @@ async function deleteAllDetectedDuplicateCopies(button) {
       const icon = currentView.mode === 'year' ? CALENDAR_ICON : GENRE_ICON;
       pagedItems.forEach(({ name, tracks }) => {
         const card = document.createElement('div');
-        card.className = 'browse-card';
+        card.className = `browse-card browse-card-${currentView.mode}`;
         card.innerHTML = `
           <div class="browse-card-icon">${icon}</div>
           <div class="browse-card-text">
