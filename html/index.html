@@ -12,6 +12,51 @@
   <link rel="stylesheet" href="../css/theme-studio.css">
 </head>
 <body>
+  <nav class="sleeve-menu-bar" id="sleeveMenuBar" aria-label="Application menu">
+    <div class="sleeve-menu-brand" aria-hidden="true">SLEEVE</div>
+    <div class="sleeve-menu-groups">
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-file">File</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-file" role="menu" hidden>
+          <button type="button" role="menuitem" data-local-action="add-media">Add media <kbd>Ctrl+O</kbd></button>
+          <button type="button" role="menuitem" data-local-action="add-folder">Add folder</button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="close">Close window</button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-edit">Edit</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-edit" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="undo">Undo <kbd>Ctrl+Z</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="redo">Redo <kbd>Ctrl+Y</kbd></button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="cut">Cut <kbd>Ctrl+X</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="copy">Copy <kbd>Ctrl+C</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="paste">Paste <kbd>Ctrl+V</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="select-all">Select all <kbd>Ctrl+A</kbd></button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-view">View</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-view" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="reload">Reload</button>
+          <div class="sleeve-menu-separator"></div>
+          <button type="button" role="menuitem" data-menu-action="zoom-in">Zoom in <kbd>Ctrl++</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="zoom-out">Zoom out <kbd>Ctrl+-</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="zoom-reset">Reset zoom <kbd>Ctrl+0</kbd></button>
+          <button type="button" role="menuitem" data-menu-action="toggle-devtools" data-dev-only hidden>Developer tools</button>
+        </div>
+      </div>
+      <div class="sleeve-menu-group">
+        <button class="sleeve-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sleeve-menu-window">Window</button>
+        <div class="sleeve-menu-popover" id="sleeve-menu-window" role="menu" hidden>
+          <button type="button" role="menuitem" data-menu-action="minimize">Minimize</button>
+          <button type="button" role="menuitem" data-menu-action="toggle-maximize">Maximize / restore</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
 
   <div class="app">
     <aside class="sidebar">
@@ -928,6 +973,7 @@
   </div>
  
 <script src="../build/app-renderer.js"></script>
+<script src="../js/renderer/native-menu.js"></script>
 
 <div class="dupe-modal-overlay" id="dupeModalOverlay" role="dialog" aria-modal="true" aria-labelledby="dupeModalTitle" aria-hidden="true" hidden>
   <div class="dupe-modal-box">
